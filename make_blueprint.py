@@ -21,13 +21,28 @@ from reportlab.pdfbase.ttfonts import TTFont
 import os
 
 # Register DejaVu Sans so zodiac / bullet / dingbat glyphs render correctly.
-# Falls back silently on systems without DejaVu (will look like Helvetica).
-_DEJA = '/usr/share/fonts/truetype/dejavu'
-if os.path.isdir(_DEJA):
+# Falls back silently on systems without DejaVu (will look like Helvetica/Times).
+FONT_SANS    = 'Helvetica'
+FONT_SANS_B  = 'Helvetica-Bold'
+FONT_SANS_I  = 'Helvetica-Oblique'
+FONT_SERIF   = 'Times-Roman'
+FONT_SERIF_I = 'Times-Italic'
+FONT_SERIF_B = 'Times-Bold'
+
+# Try common DejaVu install locations across Linux distros (Debian/Ubuntu, Alpine, RHEL).
+_DEJA_CANDIDATES = [
+    '/usr/share/fonts/truetype/dejavu',
+    '/usr/share/fonts/dejavu',
+    '/usr/share/fonts/TTF',
+    '/usr/share/fonts/truetype',
+]
+_DEJA = next((p for p in _DEJA_CANDIDATES if os.path.isdir(p) and
+              os.path.isfile(os.path.join(p, 'DejaVuSans.ttf'))), None)
+if _DEJA:
     try:
-        pdfmetrics.registerFont(TTFont('Deja',     os.path.join(_DEJA, 'DejaVuSans.ttf')))
-        pdfmetrics.registerFont(TTFont('Deja-B',   os.path.join(_DEJA, 'DejaVuSans-Bold.ttf')))
-        pdfmetrics.registerFont(TTFont('Deja-I',   os.path.join(_DEJA, 'DejaVuSans-Oblique.ttf')))
+        pdfmetrics.registerFont(TTFont('Deja',          os.path.join(_DEJA, 'DejaVuSans.ttf')))
+        pdfmetrics.registerFont(TTFont('Deja-B',        os.path.join(_DEJA, 'DejaVuSans-Bold.ttf')))
+        pdfmetrics.registerFont(TTFont('Deja-I',        os.path.join(_DEJA, 'DejaVuSans-Oblique.ttf')))
         pdfmetrics.registerFont(TTFont('DejaSerif',     os.path.join(_DEJA, 'DejaVuSerif.ttf')))
         pdfmetrics.registerFont(TTFont('DejaSerif-I',   os.path.join(_DEJA, 'DejaVuSerif-Italic.ttf')))
         pdfmetrics.registerFont(TTFont('DejaSerif-B',   os.path.join(_DEJA, 'DejaVuSerif-Bold.ttf')))
@@ -38,11 +53,8 @@ if os.path.isdir(_DEJA):
         FONT_SERIF_I = 'DejaSerif-I'
         FONT_SERIF_B = 'DejaSerif-B'
     except Exception:
-        FONT_SANS, FONT_SANS_B, FONT_SANS_I = FONT_SANS, FONT_SANS_B, FONT_SANS_I
-        FONT_SERIF, FONT_SERIF_I, FONT_SERIF_B = FONT_SERIF, FONT_SERIF_I, 'Times-Bold'
-else:
-    FONT_SANS, FONT_SANS_B, FONT_SANS_I = FONT_SANS, FONT_SANS_B, FONT_SANS_I
-    FONT_SERIF, FONT_SERIF_I, FONT_SERIF_B = FONT_SERIF, FONT_SERIF_I, 'Times-Bold'
+        # Keep Helvetica/Times fallbacks set above
+        pass
 
 # ============================================================
 # PALETTE
