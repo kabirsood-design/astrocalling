@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crave Kitchen Co. | Hi, I'm Sunanda.</title>
+    <meta
+      name="description"
+      content="Sunanda Sood, food connoisseur and founder of Crave Kitchen Co. — a clean, indulgent cloud kitchen built on thirty years at the bench."
+    />
+    <link rel="icon" href="assets/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+    <meta name="theme-color" content="#E07A4D" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;600;700;800;900&family=Dancing+Script:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              forest: "#1F3D2B",
+              "forest-soft": "#2E5741",
+              cream: "#F5F1E9",
+              "cream-warm": "#FBE9D2",
+              gold: "#C6A96B",
+              "gold-bright": "#D9B978",
+              terracotta: "#E07A4D",
+              "terracotta-deep": "#B83A26",
+              coral: "#FF9B7A",
+              ink: "#1A1A1A",
+              mist: "#6B6B6B"
+            },
+            borderRadius: { luxury: "10px" },
+            boxShadow: {
+              luxury: "0 30px 60px rgba(31, 61, 43, 0.12)",
+              glow: "0 0 40px rgba(224, 122, 77, 0.35)",
+              card: "0 16px 30px rgba(26, 26, 26, 0.06)"
+            },
+            letterSpacing: { luxe: "0.18em", monster: "-0.04em" }
+          }
+        }
+      };
+    </script>
+    <style type="text/tailwindcss">
+      :root {
+        --background: #faf3e6;
+        --foreground: #1a1a1a;
+        --muted: #6b6b6b;
+        --forest: #1f3d2b;
+        --gold: #c6a96b;
+        --terracotta: #e07a4d;
+        --terracotta-deep: #b83a26;
+        --coral: #ff9b7a;
+        --cream-warm: #fbe9d2;
+        --font-body: "Inter", sans-serif;
+        --font-heading: "Playfair Display", serif;
+        --font-script: "Dancing Script", cursive;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font-family: var(--font-body), sans-serif;
+        text-rendering: optimizeLegibility;
+        overflow-x: hidden;
+      }
+      * { box-sizing: border-box; }
+      a { color: inherit; text-decoration: none; }
+      ::selection { background: rgba(224, 122, 77, 0.32); }
+
+      .section-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12; }
+      .section-space { @apply py-20 sm:py-24 lg:py-32; }
+
+      .eyebrow {
+        @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-luxe text-forest/70;
+      }
+      .eyebrow::before {
+        content: "";
+        @apply inline-block h-px w-10 bg-terracotta;
+      }
+      .eyebrow-light {
+        @apply inline-flex items-center gap-3 text-[11px] font-semibold uppercase tracking-luxe text-coral;
+      }
+      .eyebrow-light::before {
+        content: "";
+        @apply inline-block h-px w-10 bg-coral;
+      }
+
+      .font-heading { font-family: var(--font-heading), serif; }
+      .font-script { font-family: var(--font-script), cursive; }
+      .text-balance { text-wrap: balance; }
+
+      .display { font-family: var(--font-heading); @apply text-4xl leading-[1.05] tracking-monster sm:text-6xl lg:text-7xl; }
+      .section-title { font-family: var(--font-heading); @apply text-3xl leading-[1.1] tracking-monster sm:text-4xl lg:text-5xl; }
+      .body-copy { @apply text-base leading-7 text-mist sm:text-lg sm:leading-8; }
+
+      .luxury-button {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold uppercase tracking-[0.16em] transition duration-300 ease-out;
+      }
+      .glass-card {
+        @apply rounded-luxury border bg-white/75 shadow-card backdrop-blur-sm;
+        border-color: rgba(31, 61, 43, 0.08);
+      }
+
+      /* === Hero — magazine cover === */
+      .hero {
+        position: relative;
+        min-height: 100vh;
+        overflow: hidden;
+        background:
+          radial-gradient(1200px 700px at 85% 20%, rgba(255, 155, 122, 0.45), transparent 60%),
+          radial-gradient(1000px 800px at 10% 90%, rgba(198, 169, 107, 0.40), transparent 55%),
+          radial-gradient(900px 700px at 90% 95%, rgba(224, 122, 77, 0.30), transparent 55%),
+          linear-gradient(135deg, #fbe9d2 0%, #f5dabb 40%, #fbe9d2 100%);
+        background-size: 200% 200%, 200% 200%, 200% 200%, 200% 200%;
+        animation: meshDrift 18s ease-in-out infinite alternate;
+      }
+      @keyframes meshDrift {
+        from { background-position: 0% 0%, 100% 100%, 0% 100%, 0% 0%; }
+        to   { background-position: 100% 50%, 0% 50%, 100% 0%, 100% 100%; }
+      }
+      .hero::before {
+        /* subtle paper grain */
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.10;
+        pointer-events: none;
+        background-image:
+          radial-gradient(rgba(31,61,43,0.4) 1px, transparent 1px),
+          radial-gradient(rgba(31,61,43,0.3) 1px, transparent 1px);
+        background-size: 4px 4px, 7px 7px;
+        background-position: 0 0, 2px 2px;
+      }
+
+      .hero-vol {
+        position: absolute;
+        right: 24px; top: 110px;
+        writing-mode: vertical-rl;
+        transform: rotate(180deg);
+        letter-spacing: 0.5em;
+        font-size: 10px;
+        font-weight: 700;
+        color: rgba(31, 61, 43, 0.45);
+      }
+
+      /* Hero typography */
+      .hero-greeting {
+        font-family: var(--font-script);
+        color: var(--terracotta);
+        font-size: clamp(56px, 9vw, 128px);
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        display: inline-block;
+        transform: translateY(40px) rotate(-3deg);
+        opacity: 0;
+        animation: heroPop 1s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      .hero-name {
+        font-family: var(--font-heading);
+        font-weight: 800;
+        color: var(--forest);
+        font-size: clamp(44px, 7.2vw, 104px);
+        line-height: 0.95;
+        letter-spacing: -0.035em;
+        display: block;
+        white-space: nowrap;
+      }
+      .hero-name .letter {
+        display: inline-block;
+        opacity: 0;
+        transform: translateY(40px) rotate(-6deg);
+        animation: letterIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      .hero-name .letter.space { width: 0.28em; }
+
+      @keyframes heroPop {
+        from { opacity: 0; transform: translateY(40px) rotate(-3deg); }
+        to   { opacity: 1; transform: translateY(0) rotate(-3deg); }
+      }
+      @keyframes letterIn {
+        from { opacity: 0; transform: translateY(40px) rotate(-6deg); }
+        to   { opacity: 1; transform: translateY(0) rotate(0); }
+      }
+
+      /* Underline that draws across the name */
+      .name-underline {
+        display: block;
+        height: 8px;
+        width: 0;
+        margin-top: 12px;
+        background: linear-gradient(90deg, var(--terracotta), var(--coral));
+        border-radius: 9999px;
+        animation: drawUnderline 1.1s 1.6s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+      }
+      @keyframes drawUnderline {
+        from { width: 0; }
+        to   { width: 60%; }
+      }
+
+      .hero-title-tag {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: fadeUp 0.7s 2s ease forwards;
+      }
+      .hero-statement, .hero-cta-row, .hero-meta {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: fadeUp 0.7s ease forwards;
+      }
+      .hero-statement { animation-delay: 2.2s; }
+      .hero-cta-row { animation-delay: 2.4s; }
+      .hero-meta { animation-delay: 2.6s; }
+      @keyframes fadeUp {
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* Hero portrait — arch top, big, bold */
+      .hero-portrait-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 5.4;
+        max-height: 86vh;
+        opacity: 0;
+        transform: translateY(20px) scale(0.97);
+        animation: portraitIn 1.2s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      @keyframes portraitIn {
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+      .hero-portrait-arch {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 50% 50% 14px 14px / 28% 28% 14px 14px;
+        overflow: hidden;
+        background: #2e5741;
+        box-shadow: 0 50px 100px rgba(31, 61, 43, 0.28),
+                    inset 0 0 0 6px rgba(245, 241, 233, 0.85),
+                    inset 0 0 0 8px rgba(224, 122, 77, 0.55);
+        z-index: 2;
+      }
+      .hero-portrait-arch img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 28%;
+        transition: transform 1s ease;
+      }
+      .hero-portrait-stage:hover .hero-portrait-arch img { transform: scale(1.05); }
+      .hero-portrait-arch::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 60%, rgba(31,61,43,0.4) 100%);
+      }
+
+      /* Decorative ornaments around the portrait */
+      .ornament {
+        position: absolute;
+        pointer-events: none;
+      }
+      .ornament-blob1 {
+        top: -6%; right: -8%;
+        width: 200px; height: 200px;
+        background: var(--terracotta);
+        border-radius: 50%;
+        opacity: 0.2;
+        filter: blur(40px);
+        animation: blob 9s ease-in-out infinite alternate;
+      }
+      .ornament-blob2 {
+        bottom: -10%; left: -8%;
+        width: 240px; height: 240px;
+        background: var(--coral);
+        border-radius: 50%;
+        opacity: 0.2;
+        filter: blur(50px);
+        animation: blob 11s -3s ease-in-out infinite alternate;
+      }
+      @keyframes blob {
+        from { transform: translate(0,0) scale(1); }
+        to   { transform: translate(20px, -20px) scale(1.1); }
+      }
+
+      .hero-sticker {
+        position: absolute;
+        z-index: 3;
+        background: var(--cream);
+        border-radius: 9999px;
+        padding: 10px 18px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: var(--forest);
+        box-shadow: 0 14px 30px rgba(31, 61, 43, 0.18);
+        opacity: 0;
+        animation: stickerIn 0.7s ease forwards;
+      }
+      .hero-sticker .dot {
+        display: inline-block;
+        width: 6px; height: 6px;
+        border-radius: 9999px;
+        background: var(--terracotta);
+        margin-right: 6px;
+        vertical-align: middle;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.7); }
+      }
+      @keyframes stickerIn {
+        from { opacity: 0; transform: translateY(8px) scale(0.95); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      /* Elegant circular-text seal (replaces the rotating stamp) */
+      .hero-seal {
+        position: absolute;
+        z-index: 3;
+        width: 128px; height: 128px;
+        opacity: 0;
+        animation: sealIn 0.9s 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      .hero-seal-ring {
+        position: absolute;
+        inset: 0;
+        animation: spinSlow 30s linear infinite;
+      }
+      .hero-seal-mark {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: var(--font-heading);
+        font-style: italic;
+        font-size: 38px;
+        font-weight: 700;
+        color: var(--terracotta-deep);
+        letter-spacing: -0.02em;
+      }
+      @keyframes sealIn {
+        from { opacity: 0; transform: scale(0.7); }
+        to   { opacity: 1; transform: scale(1); }
+      }
+      @keyframes spinSlow {
+        from { transform: rotate(0); }
+        to   { transform: rotate(360deg); }
+      }
+
+      /* === Reveal animations === */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+      .word { opacity: 0; transform: translateY(8px); display: inline-block; transition: opacity 0.5s, transform 0.5s; }
+      .word.is-in { opacity: 1; transform: translateY(0); }
+
+      /* === Story scroll === */
+      .story-scroll {
+        background: linear-gradient(180deg, #faf3e6 0%, #fbe9d2 50%, #faf3e6 100%);
+        position: relative;
+      }
+      .story-scroll::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(circle at 20% 20%, rgba(224, 122, 77, 0.05), transparent 50%);
+        pointer-events: none;
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        position: relative;
+      }
+      @media (min-width: 1024px) {
+        .story-grid {
+          grid-template-columns: 0.95fr 1.05fr;
+          gap: 60px;
+        }
+      }
+      .story-portrait-wrap { position: relative; }
+      @media (min-width: 1024px) {
+        .story-portrait-wrap {
+          position: sticky;
+          top: 12vh;
+          height: 76vh;
+          align-self: start;
+        }
+      }
+      .story-portrait-frame {
+        position: relative;
+        height: 56vh;
+        max-height: 620px;
+        border-radius: 22px;
+        overflow: hidden;
+        background: #28392c;
+        box-shadow: 0 40px 80px rgba(31, 61, 43, 0.20);
+      }
+      @media (min-width: 1024px) {
+        .story-portrait-frame { height: 76vh; max-height: 78vh; }
+      }
+      .story-portrait-frame img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 30%;
+        transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .story-portrait-frame::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, transparent 50%, rgba(31,61,43,0.7) 100%);
+        pointer-events: none;
+      }
+      .story-portrait-caption {
+        position: absolute;
+        left: 24px; right: 24px; bottom: 24px;
+        color: #f5f1e9;
+        font-family: var(--font-heading);
+        z-index: 2;
+      }
+      .story-portrait-caption .number {
+        font-family: var(--font-script);
+        color: var(--coral);
+        font-size: 22px;
+        line-height: 1;
+        margin-bottom: 4px;
+        display: block;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.6s, transform 0.6s;
+      }
+      .story-portrait-caption .label {
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--coral);
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.6s 0.05s, transform 0.6s 0.05s;
+      }
+      .story-portrait-caption .headline {
+        font-size: 24px;
+        line-height: 1.2;
+        margin-top: 8px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 0.6s 0.1s, transform 0.6s 0.1s;
+      }
+      .story-portrait-wrap.is-active .number,
+      .story-portrait-wrap.is-active .label,
+      .story-portrait-wrap.is-active .headline {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .chapter {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 0;
+        opacity: 0.32;
+        transform: translateX(20px);
+        transition: opacity 0.7s, transform 0.7s;
+      }
+      .chapter.is-active { opacity: 1; transform: translateX(0); }
+      .chapter-number {
+        font-family: var(--font-heading);
+        color: var(--terracotta);
+        font-size: 84px;
+        font-weight: 800;
+        line-height: 0.9;
+        margin-bottom: 4px;
+        letter-spacing: -0.04em;
+      }
+      .chapter-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: rgba(31, 61, 43, 0.6);
+        margin-bottom: 24px;
+      }
+      .chapter-headline {
+        font-family: var(--font-heading);
+        font-size: clamp(28px, 4vw, 46px);
+        line-height: 1.12;
+        font-weight: 700;
+        color: var(--forest);
+        margin-bottom: 22px;
+        letter-spacing: -0.02em;
+      }
+      .chapter-body {
+        font-size: 17px;
+        line-height: 1.75;
+        color: #3d3d3d;
+        max-width: 36em;
+      }
+      .chapter-pullquote {
+        font-family: var(--font-heading);
+        font-style: italic;
+        font-size: clamp(22px, 2.4vw, 28px);
+        line-height: 1.5;
+        color: var(--terracotta-deep);
+        border-left: 3px solid var(--coral);
+        padding-left: 22px;
+        margin-top: 30px;
+        max-width: 30em;
+      }
+
+      /* === Stats / Why === */
+      .stat-number {
+        font-family: var(--font-heading);
+        font-size: clamp(64px, 9vw, 120px);
+        line-height: 0.95;
+        color: var(--cream);
+        letter-spacing: -0.04em;
+        font-weight: 700;
+      }
+
+      /* === Marquee === */
+      .marquee-track { animation: marquee 28s linear infinite; }
+      @keyframes marquee {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-50%); }
+      }
+      .marquee-pop:hover { animation-play-state: paused; }
+
+      /* === Cursor accent === */
+      .cursor-dot {
+        position: fixed;
+        top: 0; left: 0;
+        width: 16px; height: 16px;
+        border-radius: 9999px;
+        background: var(--terracotta);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 60;
+        transform: translate(-50%, -50%);
+        transition: opacity 0.3s, transform 0.18s ease-out, background 0.2s;
+        mix-blend-mode: multiply;
+      }
+      @media (min-width: 1024px) and (hover: hover) {
+        .cursor-dot { opacity: 0.7; }
+      }
+      .cursor-dot.is-hot {
+        transform: translate(-50%, -50%) scale(2.6);
+        background: var(--coral);
+        mix-blend-mode: normal;
+        opacity: 0.55;
+      }
+
+      /* === Progress bar === */
+      .progress-bar {
+        position: fixed;
+        top: 0; left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--terracotta), var(--coral));
+        width: 0;
+        z-index: 60;
+        transition: width 0.05s linear;
+        box-shadow: 0 0 10px rgba(224, 122, 77, 0.6);
+      }
+
+      /* === Scroll hint arrow === */
+      .scroll-hint {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        font-size: 10px;
+        letter-spacing: 0.3em;
+        font-weight: 700;
+        color: rgba(31, 61, 43, 0.55);
+      }
+      .scroll-hint .line {
+        width: 1px;
+        height: 36px;
+        background: rgba(31, 61, 43, 0.25);
+        position: relative;
+        overflow: hidden;
+      }
+      .scroll-hint .line::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%;
+        height: 50%;
+        background: var(--terracotta);
+        animation: scrollLine 1.6s ease-in-out infinite;
+      }
+      @keyframes scrollLine {
+        0%   { transform: translateY(-100%); }
+        100% { transform: translateY(200%); }
+      }
+
+      /* === Floating badges around hero === */
+      .float-soft { animation: floatSoft 7s ease-in-out infinite; }
+      @keyframes floatSoft {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      /* === Card hover lift === */
+      .card-lift { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.4s; }
+      .card-lift:hover { transform: translateY(-6px); box-shadow: 0 30px 50px rgba(31,61,43,0.14); }
+
+      /* === Order section animated bg === */
+      .order-bg {
+        background:
+          radial-gradient(800px 600px at 20% 10%, rgba(224, 122, 77, 0.35), transparent 55%),
+          radial-gradient(700px 500px at 80% 90%, rgba(255, 155, 122, 0.25), transparent 55%),
+          var(--forest);
+      }
+
+      /* === Section transition wave === */
+      .wave-divider {
+        height: 60px;
+        width: 100%;
+        background:
+          radial-gradient(circle at 50% 0%, var(--cream-warm) 60%, transparent 60%) repeat-x;
+        background-size: 80px 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+    <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+    <main id="top">
+      <!-- ===== Navbar ===== -->
+      <header
+        id="site-header"
+        class="fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-transparent"
+      >
+        <div class="section-shell">
+          <nav class="flex items-center justify-between py-4">
+            <a href="#top" class="block">
+              <img data-logo-mark src="assets/crave-logo-unit.png" alt="Crave Kitchen Co." class="h-12 w-auto sm:h-14" />
+            </a>
+            <div class="hidden items-center gap-8 md:flex">
+              <a href="#story" class="text-sm font-semibold uppercase tracking-[0.16em] text-forest/80 transition hover:text-terracotta" data-hot>Her Story</a>
+              <a href="#why"   class="text-sm font-semibold uppercase tracking-[0.16em] text-forest/80 transition hover:text-terracotta" data-hot>The Why</a>
+              <a href="#menu"  class="text-sm font-semibold uppercase tracking-[0.16em] text-forest/80 transition hover:text-terracotta" data-hot>Menu</a>
+              <a href="#order" class="luxury-button bg-terracotta text-cream hover:bg-terracotta-deep hover:scale-105 shadow-glow" data-hot>Order Now</a>
+            </div>
+            <button id="nav-toggle" type="button" class="md:hidden inline-flex h-11 w-11 items-center justify-center rounded-full border border-forest/15 text-forest" aria-label="Toggle menu">
+              <span class="block h-0.5 w-5 bg-current"></span>
+            </button>
+          </nav>
+          <div id="mobile-menu" class="overflow-hidden max-h-0 opacity-0 transition-[max-height,opacity] duration-300 md:hidden">
+            <div class="glass-card mb-4 flex flex-col gap-4 p-5">
+              <a href="#story" data-mobile class="text-sm font-semibold tracking-[0.12em] text-forest/80">HER STORY</a>
+              <a href="#why"   data-mobile class="text-sm font-semibold tracking-[0.12em] text-forest/80">THE WHY</a>
+              <a href="#menu"  data-mobile class="text-sm font-semibold tracking-[0.12em] text-forest/80">MENU</a>
+              <a href="#order" data-mobile class="text-sm font-semibold tracking-[0.12em] text-forest/80">ORDER</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ===== HERO — Magazine cover ===== -->
+      <section class="hero">
+        <div class="hero-vol">CRAVE / VOL. 01 / 2026</div>
+
+        <div class="section-shell relative grid items-center gap-10 pt-28 pb-16 lg:grid-cols-[1fr_0.9fr] lg:gap-16 xl:gap-20 lg:pt-32 lg:pb-20">
+
+          <!-- LEFT — editorial type stack -->
+          <div class="relative z-10 order-2 lg:order-1">
+            <div class="eyebrow mb-5">EST. 2026 · NOIDA, INDIA</div>
+
+            <div class="leading-none">
+              <span class="hero-greeting">Hi,</span>
+            </div>
+            <h1 class="hero-name mt-1" id="hero-name" aria-label="I'm Sunanda."></h1>
+            <span class="name-underline"></span>
+
+            <p class="hero-title-tag mt-6 inline-flex items-center gap-3 rounded-full bg-forest text-cream px-5 py-2 text-xs font-semibold tracking-[0.22em] uppercase shadow-luxury">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-coral"></span>
+              Food Connoisseur · Founder
+            </p>
+
+            <p class="hero-statement mt-7 text-lg sm:text-xl text-forest/85 max-w-lg leading-relaxed font-medium text-balance">
+              For thirty years I&rsquo;ve been baking. For ten of those, I&rsquo;ve been quietly worried about what we hand our families to eat.
+              <span class="font-heading italic text-terracotta-deep block mt-2.5">So I built a kitchen that fixes that.</span>
+            </p>
+
+            <div class="hero-cta-row mt-8 flex flex-wrap items-center gap-4">
+              <a href="#story" class="luxury-button bg-forest text-cream hover:bg-terracotta hover:scale-105 shadow-glow" data-hot>
+                Read my story
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </a>
+              <a href="#menu" class="luxury-button bg-cream text-forest border border-forest/15 hover:bg-coral hover:text-forest hover:scale-105" data-hot>
+                See the menu
+              </a>
+            </div>
+
+            <div class="hero-meta mt-10 flex items-center gap-8">
+              <span class="scroll-hint"><span class="line"></span>SCROLL</span>
+              <div class="hidden sm:block">
+                <p class="font-script text-2xl text-terracotta leading-none">four chapters,</p>
+                <p class="text-xs uppercase tracking-luxe text-forest/55 mt-1">three minutes</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT — portrait stage -->
+          <div class="relative order-1 lg:order-2 flex items-center justify-center min-h-[440px] px-6 sm:px-10 lg:px-4">
+            <div class="ornament ornament-blob1"></div>
+            <div class="ornament ornament-blob2"></div>
+
+            <div class="hero-portrait-stage" id="hero-stage">
+              <div class="hero-portrait-arch">
+                <img src="assets/chef-sunanda.jpg" alt="Sunanda Sood, founder and chef of Crave Kitchen Co." />
+              </div>
+
+              <!-- Two refined floating labels -->
+              <div class="hero-sticker float-soft" style="top: 22%; left: -14%; animation-delay: 1.4s;">
+                <span class="dot"></span> Hand-tested by Sunanda
+              </div>
+              <div class="hero-sticker float-soft" style="bottom: 14%; right: -10%; animation-delay: 1.8s; animation-duration: 9s;">
+                <span class="dot"></span> Made fresh in Noida
+              </div>
+
+              <!-- Elegant circular-text seal (rotates slowly around a monogram) -->
+              <div class="hero-seal" style="top: -10px; right: -10px;" aria-hidden="true">
+                <svg class="hero-seal-ring" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <path id="sealPath" d="M 64 64 m -48 0 a 48 48 0 1 1 96 0 a 48 48 0 1 1 -96 0" fill="none" />
+                  </defs>
+                  <circle cx="64" cy="64" r="60" fill="none" stroke="#C6A96B" stroke-width="0.8" />
+                  <circle cx="64" cy="64" r="54" fill="none" stroke="#C6A96B" stroke-width="0.4" stroke-dasharray="2 3" opacity="0.6" />
+                  <text font-family="Inter, sans-serif" font-weight="700" font-size="9" letter-spacing="3.2" fill="#1F3D2B">
+                    <textPath href="#sealPath" startOffset="0">HAND-TESTED · SUNANDA SOOD · SINCE 1995 · </textPath>
+                  </text>
+                </svg>
+                <div class="hero-seal-mark">S</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Brand strip marquee ===== -->
+      <section class="overflow-hidden border-y border-terracotta/20 bg-forest py-5 text-cream">
+        <div class="marquee-track marquee-pop flex min-w-max items-center gap-10 whitespace-nowrap text-[12px] font-bold uppercase tracking-[0.32em]">
+          <div class="flex items-center gap-10 pr-10">
+            <span>Hand-tested by Sunanda</span><span class="text-coral">✦</span>
+            <span>Clean ingredients</span><span class="text-coral">✦</span>
+            <span>No refined sugar options</span><span class="text-coral">✦</span>
+            <span>Made fresh in Noida</span><span class="text-coral">✦</span>
+            <span>30+ years at the bench</span><span class="text-coral">✦</span>
+          </div>
+          <div class="flex items-center gap-10 pr-10">
+            <span>Hand-tested by Sunanda</span><span class="text-coral">✦</span>
+            <span>Clean ingredients</span><span class="text-coral">✦</span>
+            <span>No refined sugar options</span><span class="text-coral">✦</span>
+            <span>Made fresh in Noida</span><span class="text-coral">✦</span>
+            <span>30+ years at the bench</span><span class="text-coral">✦</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== STORY: scroll-driven ===== -->
+      <section id="story" class="story-scroll relative">
+        <div class="section-shell pt-24 pb-12 relative z-10">
+          <div class="max-w-2xl reveal">
+            <div class="eyebrow mb-4">The Story</div>
+            <h2 class="section-title text-forest mb-4 text-balance">
+              A founder, in <span class="font-script text-terracotta">four</span> chapters.
+            </h2>
+            <p class="body-copy">Scroll &mdash; Sunanda&rsquo;s portrait will stay with you while she walks through how Crave came to be.</p>
+          </div>
+        </div>
+
+        <div class="section-shell pb-24 relative z-10">
+          <div class="story-grid">
+            <!-- Sticky portrait -->
+            <div class="story-portrait-wrap" id="story-portrait">
+              <div class="story-portrait-frame">
+                <img id="story-portrait-img" src="assets/chef-sunanda.jpg" alt="Sunanda Sood at work in her Crave Kitchen Co. bakery" />
+                <div class="story-portrait-caption">
+                  <span class="number" id="caption-number">01</span>
+                  <p class="label" id="caption-label">Where it began</p>
+                  <p class="headline" id="caption-headline">It started in my mother&rsquo;s kitchen.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chapters -->
+            <div class="story-chapters" id="story-chapters">
+              <article class="chapter" data-number="01" data-label="Where it began" data-headline="It started in my mother&rsquo;s kitchen.">
+                <div class="chapter-number">01</div>
+                <p class="chapter-label">Where it began</p>
+                <h3 class="chapter-headline">I learned to bake the long way &mdash; in 1995, in my mother&rsquo;s kitchen.</h3>
+                <p class="chapter-body">No food labels. No protein math. No chefs on Instagram. Just butter, flour, time, and a grandmother sitting at the table giving me feedback I couldn&rsquo;t argue with. Thirty years on, that kitchen is still where every Crave recipe begins &mdash; in my head, on a notepad, before it ever sees a stove.</p>
+                <p class="chapter-pullquote">&ldquo;Cooking taught me patience long before it taught me technique.&rdquo;</p>
+              </article>
+
+              <article class="chapter" data-number="02" data-label="The problem I kept seeing" data-headline="By 2015, indulgence had quietly turned harmful.">
+                <div class="chapter-number">02</div>
+                <p class="chapter-label">The problem I kept seeing</p>
+                <h3 class="chapter-headline">Comfort food had become the thing hurting us most.</h3>
+                <p class="chapter-body">Refined sugar, hydrogenated fats, palm oil masquerading as butter, shortcuts dressed up as &ldquo;artisan.&rdquo; Cafes I respected were quietly cutting corners because the math wouldn&rsquo;t add up otherwise. And the customer paid for it &mdash; in their cholesterol report, not on the bill.</p>
+                <p class="chapter-pullquote">&ldquo;I stopped recommending most cafes to my own family. That&rsquo;s when I knew something had to change.&rdquo;</p>
+              </article>
+
+              <article class="chapter" data-number="03" data-label="Why I built Crave" data-headline="I wanted indulgence and care to be the same thing.">
+                <div class="chapter-number">03</div>
+                <p class="chapter-label">Why I built Crave</p>
+                <h3 class="chapter-headline">A kitchen where the brownie still tastes like a brownie &mdash; and doesn&rsquo;t punish you afterwards.</h3>
+                <p class="chapter-body">Crave Kitchen Co. is what happened when I refused to choose between &ldquo;clean&rdquo; and &ldquo;crave-able.&rdquo; The chicken sandwich uses the chicken you&rsquo;d cook at home. The cold coffee skips refined sugar without skipping the indulgence. The brownie is fudgy, dark, restrained &mdash; and you can eat one without negotiating with yourself.</p>
+                <p class="chapter-pullquote">&ldquo;Indulgence shouldn&rsquo;t come with an apology.&rdquo;</p>
+              </article>
+
+              <article class="chapter" data-number="04" data-label="My promise" data-headline="If it doesn&rsquo;t taste indulgent and feel clean, it doesn&rsquo;t go on the menu.">
+                <div class="chapter-number">04</div>
+                <p class="chapter-label">My promise</p>
+                <h3 class="chapter-headline">Every recipe on this menu is hand-tested by me. That&rsquo;s the only rule.</h3>
+                <p class="chapter-body">No item ships from this kitchen unless I&rsquo;ve personally tasted it, sat with it, eaten it cold the next day, and said yes. If it doesn&rsquo;t feel indulgent, it goes back to the bench. If it doesn&rsquo;t feel clean, the same. We make less because of this. That&rsquo;s the trade we chose.</p>
+                <p class="chapter-pullquote">&ldquo;Small menu, no compromises. That&rsquo;s the whole brand.&rdquo;</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== WHY HEALTHY EATING — animated counters ===== -->
+      <section id="why" class="bg-forest text-cream py-24 sm:py-32 relative overflow-hidden">
+        <div class="absolute inset-0 -z-0">
+          <div class="absolute -left-20 top-10 h-96 w-96 rounded-full bg-terracotta/20 blur-3xl"></div>
+          <div class="absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-coral/15 blur-3xl"></div>
+        </div>
+        <div class="section-shell relative z-10">
+          <div class="reveal max-w-2xl mb-16">
+            <div class="eyebrow-light mb-4">Why this matters</div>
+            <h2 class="section-title text-cream text-balance">
+              If we don&rsquo;t fix what&rsquo;s on our plate, the rest <span class="font-script text-coral">catches up.</span>
+            </h2>
+            <p class="text-cream/75 mt-6 text-lg leading-8 max-w-xl">
+              Diet-driven illness is the silent epidemic of our generation. The numbers are not pretty &mdash; but they&rsquo;re also why we get up in the morning.
+            </p>
+          </div>
+
+          <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="reveal card-lift">
+              <div class="stat-number"><span data-counter="74" data-suffix="%">0%</span></div>
+              <p class="text-xs uppercase tracking-luxe text-coral mt-3">India&rsquo;s adults</p>
+              <p class="text-cream/70 mt-2 leading-7">consume more refined sugar in a day than the WHO daily upper limit.</p>
+            </div>
+            <div class="reveal card-lift" style="transition-delay:80ms">
+              <div class="stat-number"><span data-counter="1" data-suffix=" in 4">0 in 4</span></div>
+              <p class="text-xs uppercase tracking-luxe text-coral mt-3">Urban Indians</p>
+              <p class="text-cream/70 mt-2 leading-7">are pre-diabetic by the age of forty &mdash; mostly from what they eat, not how much.</p>
+            </div>
+            <div class="reveal card-lift" style="transition-delay:160ms">
+              <div class="stat-number"><span data-counter="30" data-suffix="+">0+</span></div>
+              <p class="text-xs uppercase tracking-luxe text-coral mt-3">Years</p>
+              <p class="text-cream/70 mt-2 leading-7">Sunanda has been baking, refining, and quietly testing what &ldquo;good food&rdquo; really means.</p>
+            </div>
+            <div class="reveal card-lift" style="transition-delay:240ms">
+              <div class="stat-number"><span data-counter="100" data-suffix="%">0%</span></div>
+              <p class="text-xs uppercase tracking-luxe text-coral mt-3">Of our menu</p>
+              <p class="text-cream/70 mt-2 leading-7">is hand-tested by Sunanda before it makes it to your doorstep.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== MENU ===== -->
+      <section id="menu" class="section-space bg-cream-warm relative overflow-hidden">
+        <div class="absolute inset-0 -z-0">
+          <div class="absolute right-0 top-0 h-80 w-80 rounded-full bg-terracotta/10 blur-3xl"></div>
+        </div>
+        <div class="section-shell relative z-10">
+          <div class="reveal max-w-2xl mb-12">
+            <div class="eyebrow mb-4">The Menu</div>
+            <h2 class="section-title text-forest text-balance">
+              A small, deliberate <span class="font-script text-terracotta">edit</span>.
+            </h2>
+            <p class="body-copy mt-5">Each item went through Sunanda&rsquo;s bench at least three times before it made it to this list. Tap a category to browse.</p>
+          </div>
+
+          <div id="menu-tabs" class="grid gap-8 lg:grid-cols-[0.33fr_0.67fr]">
+            <div class="glass-card p-3 sm:p-4">
+              <div class="grid gap-2" data-menu-buttons></div>
+            </div>
+            <div class="glass-card overflow-hidden">
+              <div class="grid gap-0 lg:grid-cols-[0.48fr_0.52fr]">
+                <div class="relative min-h-[300px] border-b border-forest/10 lg:min-h-full lg:border-b-0 lg:border-r">
+                  <img data-menu-image src="" alt="" class="absolute inset-0 h-full w-full object-cover transition duration-700" />
+                </div>
+                <div class="p-6 sm:p-8">
+                  <div class="mb-6 border-b border-forest/10 pb-5">
+                    <p class="text-[11px] font-semibold uppercase tracking-luxe text-forest/60">Selected Category</p>
+                    <h3 data-menu-title class="mt-3 font-heading text-3xl text-forest"></h3>
+                    <p data-menu-note class="mt-3 text-sm leading-6 text-mist"></p>
+                  </div>
+                  <div data-menu-items class="space-y-4"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TESTIMONIALS ===== -->
+      <section class="section-space bg-cream">
+        <div class="section-shell">
+          <div class="reveal max-w-2xl mb-14">
+            <div class="eyebrow mb-4">From the inbox</div>
+            <h2 class="section-title text-forest text-balance">
+              What guests <span class="font-script text-terracotta">tell</span> Sunanda after the first order.
+            </h2>
+          </div>
+          <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            <div class="reveal">
+              <blockquote class="glass-card h-full p-7 card-lift">
+                <p class="font-heading text-4xl leading-none text-terracotta">&ldquo;</p>
+                <p class="mt-4 text-lg leading-8 text-ink">Didn&rsquo;t expect healthy food to taste this good.</p>
+                <footer class="mt-6 border-t border-forest/10 pt-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-luxe text-forest/70">Anmol</p>
+                  <p class="mt-1 text-xs text-mist">Verified guest</p>
+                </footer>
+              </blockquote>
+            </div>
+            <div class="reveal" style="transition-delay:70ms">
+              <blockquote class="glass-card h-full p-7 card-lift">
+                <p class="font-heading text-4xl leading-none text-terracotta">&ldquo;</p>
+                <p class="mt-4 text-lg leading-8 text-ink">Packaging feels premium and thoughtful.</p>
+                <footer class="mt-6 border-t border-forest/10 pt-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-luxe text-forest/70">Abhishek</p>
+                  <p class="mt-1 text-xs text-mist">Verified guest</p>
+                </footer>
+              </blockquote>
+            </div>
+            <div class="reveal" style="transition-delay:140ms">
+              <blockquote class="glass-card h-full p-7 card-lift">
+                <p class="font-heading text-4xl leading-none text-terracotta">&ldquo;</p>
+                <p class="mt-4 text-lg leading-8 text-ink">The brownies taste indulgent, but still feel clean and balanced.</p>
+                <footer class="mt-6 border-t border-forest/10 pt-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-luxe text-forest/70">Sandeep</p>
+                  <p class="mt-1 text-xs text-mist">Verified guest</p>
+                </footer>
+              </blockquote>
+            </div>
+            <div class="reveal" style="transition-delay:210ms">
+              <blockquote class="glass-card h-full p-7 card-lift">
+                <p class="font-heading text-4xl leading-none text-terracotta">&ldquo;</p>
+                <p class="mt-4 text-lg leading-8 text-ink">First cloud kitchen that feels like a caf&eacute; I trust.</p>
+                <footer class="mt-6 border-t border-forest/10 pt-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-luxe text-forest/70">Prachi</p>
+                  <p class="mt-1 text-xs text-mist">Verified guest</p>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== ORDER ===== -->
+      <section id="order" class="section-space text-cream relative overflow-hidden order-bg">
+        <div class="section-shell relative z-10">
+          <div class="reveal mx-auto max-w-3xl text-center">
+            <div class="eyebrow-light justify-center mb-4">Order</div>
+            <h2 class="display text-cream mb-6 text-balance">
+              <span class="font-script text-coral block text-4xl sm:text-6xl mb-2 -rotate-2">Hungry?</span>
+              Let&rsquo;s send you something Sunanda is proud of.
+            </h2>
+            <p class="text-cream/80 text-lg leading-8 max-w-xl mx-auto mt-2">
+              Find us on your preferred delivery platform. Fresh, small batches prepared daily between 9 AM and 10 PM.
+            </p>
+            <div class="mt-12 flex flex-col justify-center gap-4 sm:flex-row">
+              <a href="https://www.zomato.com" target="_blank" rel="noreferrer" class="luxury-button bg-coral text-forest hover:bg-cream hover:scale-105 shadow-glow" data-hot>Order on Zomato</a>
+              <a href="https://www.swiggy.com" target="_blank" rel="noreferrer" class="luxury-button border-2 border-cream/30 bg-transparent text-cream hover:bg-cream/10 hover:scale-105" data-hot>Order on Swiggy</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FOOTER ===== -->
+      <footer class="bg-forest text-cream py-16 sm:py-20">
+        <div class="section-shell">
+          <div class="grid gap-10 md:grid-cols-[1.2fr_1fr_1fr] md:gap-16 md:items-start">
+            <!-- Brand block -->
+            <div>
+              <div class="inline-flex h-24 w-24 items-center justify-center rounded-full bg-cream shadow-luxury">
+                <img data-logo-mark src="assets/crave-logo-unit.png" alt="Crave Kitchen Co." class="h-16 w-auto" />
+              </div>
+              <p class="mt-6 font-heading text-2xl leading-tight text-cream/95 max-w-xs">
+                Indulgence, without the guilt.
+              </p>
+              <p class="mt-3 text-sm leading-6 text-cream/60 max-w-xs">
+                A small, hand-tested cloud kitchen led by Sunanda Sood. Made fresh in Noida, sent with care.
+              </p>
+            </div>
+
+            <!-- Contact -->
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-luxe text-coral mb-5">Contact</p>
+              <ul class="space-y-3 text-sm text-cream/80">
+                <li>
+                  <a href="https://www.instagram.com/cravekitchenco.noida" target="_blank" rel="noreferrer" class="hover:text-coral transition inline-flex items-center gap-2" data-hot>
+                    <span class="text-coral">@</span>cravekitchenco.noida
+                  </a>
+                </li>
+                <li>
+                  <a href="mailto:hello@cravekitchenco.com" class="hover:text-coral transition" data-hot>hello@cravekitchenco.com</a>
+                </li>
+                <li>Noida, India</li>
+                <li class="text-cream/60">Daily · 9 AM to 10 PM</li>
+              </ul>
+            </div>
+
+            <!-- Nav -->
+            <div>
+              <p class="text-[11px] font-semibold uppercase tracking-luxe text-coral mb-5">Explore</p>
+              <ul class="space-y-3 text-sm text-cream/80">
+                <li><a href="#story" class="hover:text-coral transition" data-hot>Her Story</a></li>
+                <li><a href="#why"   class="hover:text-coral transition" data-hot>Why this matters</a></li>
+                <li><a href="#menu"  class="hover:text-coral transition" data-hot>The Menu</a></li>
+                <li><a href="#order" class="hover:text-coral transition" data-hot>Order Now</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Bottom bar -->
+          <div class="mt-14 pt-8 border-t border-cream/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-xs text-cream/50">
+            <span>© 2026 Crave Kitchen Co. · All rights reserved.</span>
+            <span class="font-script text-coral text-base leading-none">crafted with care, delivered with intent.</span>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ============ JS ============ -->
+    <script>
+      // ---------- Menu data ----------
+      const menu = [
+        {
+          category: "Sandwiches & Burgers",
+          image: "assets/food-sandwich.jpg",
+          note: "One of each, done properly. Small menu, no compromises.",
+          items: [
+            { name: "The Sourdough Saint", description: "Herb-roasted chicken, rocket and creamy aioli on toasted sourdough.", badge: "Chicken Sandwich", price: 320 },
+            { name: "Farm to Focaccia", description: "Roasted vegetables, basil pesto and a thoughtful edge of feta on rosemary focaccia.", badge: "Veg Sandwich", price: 280 },
+            { name: "The Quiet Riot", description: "Grilled chicken patty, mustard aioli, pickled onion on soft brioche.", badge: "Chicken Burger", price: 360 },
+            { name: "The Paneer Professor", description: "Tandoori paneer patty, cooling mint yogurt, crisp onion crunch.", badge: "Veg Burger", price: 310 }
+          ]
+        },
+        {
+          category: "Sides & Snacks",
+          image: "assets/food-burger.jpg",
+          note: "The crisp, sharable edit — engineered for a snack hour.",
+          items: [
+            { name: "The Golden Deck", description: "Thin-cut fries fried golden, tossed in a restrained house seasoning.", badge: "Fries", price: 140 },
+            { name: "Little Riots", description: "Panko-crusted chicken nuggets, crisp on the outside, juicy inside. (6 pc)", badge: "Nuggets", price: 240 },
+            { name: "Popcorn Chorus", description: "Bite-sized crispy chicken tossed with the house spice — easy to share.", badge: "Chicken Popcorn", price: 220 }
+          ]
+        },
+        {
+          category: "Drinks",
+          image: "assets/food-beverage.jpg",
+          note: "A signature cold coffee and three bright iced teas.",
+          items: [
+            { name: "The Hazel Affair", description: "Velvety cold coffee whipped with hazelnut, crowned with a scoop of vanilla ice cream.", badge: "Signature", price: 280 },
+            { name: "The Lemon Theory", description: "Crisp iced tea with lemon peel and a sprig of mint.", badge: "Iced Tea", price: 160 },
+            { name: "Mango Gold", description: "Slow-brewed iced tea, muddled alphonso mango, a clean finish.", badge: "Iced Tea", price: 180 },
+            { name: "Peach Whisper", description: "Iced tea with poached peach, bright and lightly perfumed.", badge: "Iced Tea", price: 180 }
+          ]
+        },
+        {
+          category: "Dessert Bites",
+          image: "assets/food-dessert.jpg",
+          note: "Tiny, considered finishes for when you want just a little.",
+          items: [
+            { name: "Nutella Confessions", description: "Warm, soft-centered cookies loaded with hazelnut Nutella. (3 pc)", badge: "Cookies", price: 200 },
+            { name: "The Brownie Files", description: "Fudgy dark chocolate brownie, sweetened without refined sugar.", badge: "No Sugar", price: 180 },
+            { name: "Sweet Nothings", description: "Tiny house cupcakes — vanilla sponge, cream cheese, a gold dust finish. (2 pc)", badge: "Cupcakes", price: 180 }
+          ]
+        }
+      ];
+
+      // ---------- Hero name letter-by-letter setup ----------
+      (function buildName() {
+        const el = document.getElementById("hero-name");
+        if (!el) return;
+        const text = "I'm Sunanda.";
+        const chars = [...text].map((ch, i) => {
+          if (ch === " ") return `<span class="letter space" style="animation-delay:${0.7 + i * 0.05}s">&nbsp;</span>`;
+          return `<span class="letter" style="animation-delay:${0.7 + i * 0.05}s">${ch}</span>`;
+        }).join("");
+        el.innerHTML = chars;
+      })();
+
+      // ---------- Reveal observer ----------
+      const reveal = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("is-visible");
+            reveal.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+
+      // ---------- Navbar scroll ----------
+      const header = document.getElementById("site-header");
+      const onScroll = () => {
+        const scrolled = window.scrollY > 24;
+        header.classList.toggle("bg-cream/95", scrolled);
+        header.classList.toggle("backdrop-blur-xl", scrolled);
+        header.classList.toggle("shadow-card", scrolled);
+        header.classList.toggle("bg-transparent", !scrolled);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      // ---------- Hero parallax (portrait scrolls slightly + scales) ----------
+      const heroStage = document.getElementById("hero-stage");
+      const heroParallax = () => {
+        if (!heroStage) return;
+        const y = window.scrollY;
+        if (y < 800) {
+          heroStage.style.transform = `translateY(${y * 0.12}px) scale(${Math.max(0.92, 1 - y * 0.0002)})`;
+        }
+      };
+      window.addEventListener("scroll", heroParallax, { passive: true });
+
+      // ---------- Mobile menu ----------
+      const navToggle = document.getElementById("nav-toggle");
+      const mobileMenu = document.getElementById("mobile-menu");
+      let menuOpen = false;
+      navToggle.addEventListener("click", () => {
+        menuOpen = !menuOpen;
+        mobileMenu.classList.toggle("max-h-72", menuOpen);
+        mobileMenu.classList.toggle("opacity-100", menuOpen);
+        mobileMenu.classList.toggle("max-h-0", !menuOpen);
+        mobileMenu.classList.toggle("opacity-0", !menuOpen);
+      });
+      document.querySelectorAll("[data-mobile]").forEach((a) => {
+        a.addEventListener("click", () => {
+          menuOpen = false;
+          mobileMenu.classList.remove("max-h-72", "opacity-100");
+          mobileMenu.classList.add("max-h-0", "opacity-0");
+        });
+      });
+
+      // ---------- Story scroll: track active chapter ----------
+      const chapters = document.querySelectorAll("#story-chapters .chapter");
+      const portraitWrap = document.getElementById("story-portrait");
+      const captionNumber = document.getElementById("caption-number");
+      const captionLabel = document.getElementById("caption-label");
+      const captionHeadline = document.getElementById("caption-headline");
+
+      const setActiveChapter = (chapter) => {
+        chapters.forEach((c) => c.classList.toggle("is-active", c === chapter));
+        captionNumber.textContent = chapter.dataset.number;
+        captionLabel.textContent = chapter.dataset.label;
+        captionHeadline.innerHTML = chapter.dataset.headline;
+        portraitWrap.classList.add("is-active");
+      };
+      const chapterObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveChapter(entry.target);
+        });
+      }, { rootMargin: "-35% 0px -45% 0px", threshold: 0 });
+      chapters.forEach((c) => chapterObs.observe(c));
+      if (chapters[0]) setActiveChapter(chapters[0]);
+
+      // ---------- Animated counters ----------
+      const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const target = parseFloat(el.dataset.counter);
+          const suffix = el.dataset.suffix || "";
+          const duration = 1600;
+          const start = performance.now();
+          const tick = (now) => {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const v = Math.floor(target * eased);
+            el.textContent = v + suffix;
+            if (t < 1) requestAnimationFrame(tick);
+            else el.textContent = target + suffix;
+          };
+          requestAnimationFrame(tick);
+          counterObs.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll("[data-counter]").forEach((el) => counterObs.observe(el));
+
+      // ---------- Cursor accent ----------
+      const cursorDot = document.getElementById("cursor-dot");
+      let mx = 0, my = 0, dx = 0, dy = 0;
+      window.addEventListener("mousemove", (e) => { mx = e.clientX; my = e.clientY; });
+      const animateDot = () => {
+        dx += (mx - dx) * 0.18;
+        dy += (my - dy) * 0.18;
+        cursorDot.style.left = dx + "px";
+        cursorDot.style.top = dy + "px";
+        requestAnimationFrame(animateDot);
+      };
+      animateDot();
+      document.querySelectorAll("[data-hot]").forEach((el) => {
+        el.addEventListener("mouseenter", () => cursorDot.classList.add("is-hot"));
+        el.addEventListener("mouseleave", () => cursorDot.classList.remove("is-hot"));
+      });
+
+      // ---------- Scroll progress bar ----------
+      const progress = document.getElementById("progress-bar");
+      const updateProgress = () => {
+        const h = document.documentElement;
+        const max = h.scrollHeight - h.clientHeight;
+        progress.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+      };
+      updateProgress();
+      window.addEventListener("scroll", updateProgress, { passive: true });
+
+      // ---------- Menu rendering ----------
+      const menuButtonsWrap = document.querySelector("[data-menu-buttons]");
+      const menuImage = document.querySelector("[data-menu-image]");
+      const menuTitle = document.querySelector("[data-menu-title]");
+      const menuNote = document.querySelector("[data-menu-note]");
+      const menuItems = document.querySelector("[data-menu-items]");
+
+      const renderMenuButtons = (activeIndex) => {
+        menuButtonsWrap.innerHTML = menu.map((cat, i) => {
+          const active = i === activeIndex;
+          const btnClass = active
+            ? "bg-forest text-cream shadow-luxury"
+            : "bg-transparent text-forest hover:bg-terracotta/10";
+          const noteClass = active ? "text-cream/70" : "text-mist";
+          return `
+            <button type="button" data-menu-index="${i}" class="rounded-luxury px-4 py-4 text-left transition duration-300 ${btnClass}">
+              <span class="block font-heading text-2xl">${cat.category}</span>
+              <span class="mt-2 block text-sm leading-6 ${noteClass}">${cat.note}</span>
+            </button>`;
+        }).join("");
+        menuButtonsWrap.querySelectorAll("button").forEach((b) =>
+          b.addEventListener("click", () => setMenuActive(Number(b.dataset.menuIndex)))
+        );
+      };
+
+      const renderMenuPanel = (index) => {
+        const cat = menu[index];
+        menuImage.src = cat.image;
+        menuImage.alt = cat.category;
+        menuTitle.textContent = cat.category;
+        menuNote.textContent = cat.note;
+        menuItems.innerHTML = cat.items.map((item) => `
+          <article class="rounded-luxury border border-forest/10 bg-cream/55 p-5 transition duration-300 hover:scale-[1.01] hover:bg-white">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="max-w-[78%]">
+                <h4 class="text-lg font-medium text-ink">${item.name}</h4>
+                <p class="mt-2 text-sm leading-6 text-mist">${item.description}</p>
+                <span class="mt-3 inline-block rounded-full bg-terracotta/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-terracotta-deep">${item.badge}</span>
+              </div>
+              <span class="font-heading text-xl text-terracotta">₹ ${item.price}</span>
+            </div>
+          </article>`).join("");
+      };
+
+      const setMenuActive = (index) => { renderMenuButtons(index); renderMenuPanel(index); };
+      setMenuActive(0);
+
+      // ---------- Image fallback ----------
+      document.querySelectorAll('img[src*="chef-sunanda.jpg"]').forEach((img) => {
+        img.addEventListener("error", () => {
+          img.src = "assets/food-sandwich.jpg";
+          img.style.opacity = "0.55";
+        }, { once: true });
+      });
+
+      // ---------- Logo matte removal ----------
+      (function processLogoMark() {
+        const src = "assets/crave-logo-unit.png";
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.onload = () => {
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = image.width;
+            canvas.height = image.height;
+            const ctx = canvas.getContext("2d");
+            if (!ctx) return;
+            ctx.drawImage(image, 0, 0);
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const d = data.data;
+            for (let i = 0; i < d.length; i += 4) {
+              if (d[i] > 235 && d[i + 1] > 226 && d[i + 2] > 214) d[i + 3] = 0;
+            }
+            ctx.putImageData(data, 0, 0);
+            const url = canvas.toDataURL("image/png");
+            document.querySelectorAll("[data-logo-mark]").forEach((img) => (img.src = url));
+          } catch (_) {}
+        };
+        image.src = src;
+      })();
+    </script>
+  </body>
+</html>

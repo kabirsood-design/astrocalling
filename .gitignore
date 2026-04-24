@@ -1,0 +1,56 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Node
+node_modules/
+.npm/
+
+# Build artefacts
+carousel-png/
+AstroCalling-carousels.zip
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Playwright browsers
+.cache/ms-playwright/
+
+# Next.js leftovers (different project in same folder)
+node_modules*/
+.next/
+next-env.d.ts
+next.config.*
+package.json
+package-lock.json
+postcss.config.*
+tailwind.config.*
+tsconfig.json
+public/
+app/
+components/
+articles-data.js
+article.html
+sitemap.xml
+robots.txt
+
+# Random files
+ziwvdqxA

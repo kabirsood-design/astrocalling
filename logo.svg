@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500" role="img" aria-label="Master Digital Skills">
+  <defs>
+    <style>
+      .bg    { fill: #000000; }
+      .block { fill: none; stroke: #F58220; stroke-width: 10; stroke-linejoin: round; }
+      .word  { font-family: 'Impact', 'Oswald', 'Bebas Neue', 'Arial Black', sans-serif;
+               font-weight: 900; font-style: italic; fill: #FFF5E1; }
+      .orange{ fill: #F58220; }
+      .blue  { fill: #2E5BFF; }
+      .skills{ font-family: 'Arial', sans-serif; font-weight: 600;
+               fill: #F58220; letter-spacing: 14px; }
+    </style>
+  </defs>
+
+  <!-- Black background -->
+  <rect class="bg" width="500" height="500"/>
+
+  <!-- MASTER block (slightly rotated) -->
+  <g transform="translate(250 190) rotate(-4)">
+    <rect class="block" x="-165" y="-55" width="330" height="110" rx="10"/>
+    <text class="word" x="0" y="24" font-size="96" text-anchor="middle" letter-spacing="2">
+      M<tspan class="orange">A</tspan>STER
+    </text>
+  </g>
+
+  <!-- DIGITAL block (slightly rotated the other way) -->
+  <g transform="translate(250 310) rotate(3)">
+    <rect class="block" x="-170" y="-55" width="340" height="110" rx="10"/>
+    <text class="word" x="0" y="24" font-size="96" text-anchor="middle" letter-spacing="2">
+      DIG<tspan class="blue">I</tspan>TAL
+    </text>
+  </g>
+
+  <!-- SKILLS tagline -->
+  <text class="skills" x="250" y="408" font-size="26" text-anchor="middle">SKILLS</text>
+</svg>
