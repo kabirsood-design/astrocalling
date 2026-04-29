@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="What did the sky look like the moment you arrived? A Vedic chart reading kept on paper — your four doshas, your dasha timeline, your destiny. ₹199, refundable for 7 days.">
+<title>AstroCalling · वैदिक ज्योतिष</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Yatra+One&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   AstroCalling · Variant B v3 — uncompromising
+   ─────────────────────────────────────────────────────────────
+   "Every scroll a destination. Restraint over ornament.
+    Treat the chart with the gravitas of a manuscript."
+============================================================ */
+
+:root{
+  --paper:        #FAF1DA;
+  --paper-2:      #F4E4BC;
+  --paper-3:      #FFFFFF;
+  --paper-aged:   #EFD9A8;
+  --ink-deep:     #3B1810;
+  --ink-darkest:  #1A0805;
+
+  --ink:          #221208;
+  --ink-soft:     #4D3017;
+  --ink-mute:     #8E6F44;
+  --ink-faint:    #B8997A;
+
+  --saffron:        #B8431A;
+  --saffron-bright: #DC591F;
+  --saffron-deep:   #8B2F12;
+  --saffron-dark:   #4F1A0A;
+  --saffron-pale:   #FED7A7;
+  --saffron-paler:  #FBE9C9;
+
+  /* Peacock teal — the secondary, used for data moments */
+  --peacock:       #1F4D45;
+  --peacock-soft:  #4A7C72;
+  --peacock-pale:  #C5D9D1;
+
+  --line:         rgba(184,67,26,.16);
+  --line-soft:    rgba(34,18,8,.08);
+  --line-deep:    rgba(34,18,8,.18);
+
+  --font-display: 'Cormorant Garamond', 'Hoefler Text', Georgia, serif;
+  --font-yatra:   'Yatra One', 'Cormorant Garamond', serif;
+  --font-deva:    'Tiro Devanagari Sanskrit', 'Cormorant Garamond', serif;
+  --font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-script:  'Caveat', cursive;
+
+  --max:  1180px;
+  --max-narrow: 820px;
+}
+
+*, *::before, *::after{ box-sizing: border-box; margin: 0; padding: 0; }
+
+html{ scroll-behavior: smooth; }
+html, body{
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+body{ overflow-x: hidden; position: relative; }
+
+/* Paper grain — fixed overlay, very subtle */
+body::before{
+  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: .04;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.1  0 0 0 0 0  0 0 0 1 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+img, svg{ display: block; max-width: 100%; }
+a{ color: var(--saffron); text-decoration: none; transition: color .2s; }
+a:hover{ color: var(--saffron-bright); }
+
+.wrap{ max-width: var(--max); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+.wrap-narrow{ max-width: var(--max-narrow); margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+/* ============================================================
+   TYPOGRAPHY SYSTEM
+============================================================ */
+.display, h1, h2, h3, h4{
+  font-family: var(--font-display); font-weight: 500; color: var(--ink);
+  letter-spacing: -.005em; line-height: 1.08;
+}
+h1{ font-size: clamp(42px, 7vw, 76px); font-style: italic; }
+h2{ font-size: clamp(34px, 4.8vw, 54px); font-style: italic; }
+h3{ font-size: clamp(22px, 2.6vw, 28px); font-style: italic; }
+
+em{ color: var(--saffron); font-style: italic; }
+em.peacock{ color: var(--peacock); }
+
+.deva{ font-family: var(--font-deva); }
+.script{ font-family: var(--font-script); font-weight: 700; color: var(--saffron-deep); }
+.yatra{ font-family: var(--font-yatra); }
+
+p{ color: var(--ink-soft); }
+p.lede{ font-size: 18px; line-height: 1.7; color: var(--ink-soft); }
+
+/* Drop cap — recurring motif */
+.dropcap{
+  position: relative;
+}
+.dropcap::first-letter{
+  font-family: var(--font-yatra); font-weight: 400;
+  font-size: 64px; color: var(--saffron-deep);
+  float: left; line-height: 1; padding: 6px 12px 0 0;
+}
+
+.eyebrow{
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--font-body); font-weight: 600;
+  font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--saffron-deep);
+}
+.eyebrow::before, .eyebrow::after{
+  content: ''; width: 32px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--saffron-deep), transparent);
+}
+.eyebrow.no-line::before, .eyebrow.no-line::after{ display: none; }
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn{
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 10px; padding: 16px 32px;
+  font-family: var(--font-body); font-weight: 600; font-size: 15px;
+  border: none; border-radius: 999px; cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s, background .25s;
+  white-space: nowrap;
+  position: relative; overflow: hidden;
+}
+.btn-primary{
+  background: linear-gradient(135deg, var(--saffron-bright) 0%, var(--saffron-deep) 100%);
+  color: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(184,67,26,.28), inset 0 1px 0 rgba(255,255,255,.14);
+}
+.btn-primary::before{
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,.16) 50%, transparent 70%);
+  transform: translateX(-100%); transition: transform .9s;
+}
+.btn-primary:hover::before{ transform: translateX(100%); }
+.btn-primary:hover,
+.btn-primary:hover:visited,
+a.btn-primary:hover{
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(184,67,26,.36);
+}
+.btn-primary:active{ transform: translateY(0); }
+
+.btn-ghost{
+  background: transparent; color: var(--saffron-deep);
+  border: 1.5px solid var(--saffron); font-weight: 600;
+  padding: 14px 30px;
+}
+.btn-ghost:hover{ background: rgba(184,67,26,.06); }
+.btn-arrow{ transition: transform .25s; }
+.btn:hover .btn-arrow{ transform: translateX(4px); }
+
+/* ============================================================
+   MEHENDI DIVIDER — hand-drawn paisley pattern
+============================================================ */
+.mehendi-divider{
+  display: flex; justify-content: center; align-items: center;
+  padding: 14px 0; opacity: .65;
+}
+.mehendi-divider svg{ width: 100%; max-width: 320px; height: auto; }
+/* When a section follows a mehendi divider, the divider acts as the spacer —
+   tighten the section's top padding so we don't double the gap. */
+.mehendi-divider + section{ padding-top: 56px; }
+/* Same for sections immediately preceding a divider — reduce bottom padding. */
+section:has(+ .mehendi-divider){ padding-bottom: 56px; }
+
+/* ============================================================
+   HEADER
+============================================================ */
+header.b-head{
+  position: sticky; top: 0; z-index: 80;
+  background: rgba(250,241,218,.85);
+  backdrop-filter: blur(14px) saturate(1.1);
+  border-bottom: 1px solid var(--line);
+}
+.b-head-inner{
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 0;
+}
+.brand{
+  display: inline-flex; align-items: center; gap: 10px;
+  text-decoration: none;
+}
+.brand .ac-logo{ flex-shrink: 0; }
+.brand-text{
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: 26px; color: var(--saffron-deep); letter-spacing: -.005em;
+  line-height: 1;
+}
+.brand-text b{ font-weight: 600; color: var(--saffron-deep); }
+.brand-deva{
+  font-family: var(--font-deva); font-style: normal; font-weight: 400;
+  font-size: 13px; color: var(--ink-mute); opacity: .75;
+  margin-left: 2px; align-self: center;
+}
+@media (max-width: 540px){
+  .brand-deva{ display: none; }
+  .brand-text{ font-size: 22px; }
+}
+nav.b-nav{ display: flex; gap: 32px; align-items: center; }
+nav.b-nav a{ color: var(--ink); font-size: 14px; font-weight: 500; }
+nav.b-nav a:hover{ color: var(--saffron); }
+.nav-cta{
+  background: linear-gradient(135deg, var(--saffron-bright), var(--saffron-deep));
+  color: #FFFFFF !important; padding: 9px 20px; border-radius: 99px; font-size: 13px;
+  box-shadow: 0 4px 12px rgba(184,67,26,.22);
+  transition: transform .2s;
+}
+.nav-cta:hover{ transform: translateY(-1px); }
+@media (max-width: 880px){ nav.b-nav a:not(.nav-cta){ display: none; } }
+
+/* ============================================================
+   HERO
+============================================================ */
+.hero{
+  position: relative; padding: 100px 0 120px; overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 15%, rgba(220,89,31,.10), transparent 50%),
+    radial-gradient(ellipse at 15% 95%, rgba(139,47,18,.07), transparent 55%),
+    var(--paper);
+}
+
+/* Krittika nakshatra constellation in background */
+.constellation{ position: absolute; inset: 0; pointer-events: none; opacity: .4; }
+.constellation circle{ fill: var(--saffron); animation: twinkle 4s ease-in-out infinite; }
+.constellation circle:nth-child(2){ animation-delay: .8s; }
+.constellation circle:nth-child(3){ animation-delay: 1.6s; }
+.constellation circle:nth-child(4){ animation-delay: 2.4s; }
+.constellation circle:nth-child(5){ animation-delay: 3.2s; }
+.constellation line{ stroke: var(--saffron); stroke-width: .6; opacity: .35; stroke-dasharray: 3 4; }
+@keyframes twinkle{
+  0%, 100%{ opacity: .4; transform: scale(1); }
+  50%{ opacity: 1; transform: scale(1.4); }
+}
+
+.hero-grid{
+  display: grid; grid-template-columns: 1.05fr .95fr;
+  gap: 64px; align-items: center;
+}
+
+.hero-text{ position: relative; z-index: 2; }
+.hero-eyebrow{ margin-bottom: 22px; animation: fadeUp .9s .15s both; }
+.hero h1{
+  font-size: clamp(44px, 7.4vw, 80px);
+  margin-bottom: 18px;
+}
+.hero h1 .word{ display: inline-block; opacity: 0; transform: translateY(24px); animation: fadeUp .9s forwards; }
+.hero h1 .word:nth-child(1){ animation-delay: .25s; }
+.hero h1 .word:nth-child(2){ animation-delay: .42s; }
+.hero h1 .word:nth-child(3){ animation-delay: .59s; }
+.hero h1 .word:nth-child(4){ animation-delay: .76s; }
+.hero h1 .word:nth-child(5){ animation-delay: .93s; }
+.hero h1 .word:nth-child(6){ animation-delay: 1.10s; }
+.hero h1 .word:nth-child(7){ animation-delay: 1.27s; }
+.hero h1 .word:nth-child(8){ animation-delay: 1.44s; }
+@keyframes fadeUp{ to{ opacity: 1; transform: translateY(0); } }
+
+.hero-subdeva{
+  font-family: var(--font-deva); font-size: 17px; color: var(--ink-mute);
+  margin: 18px 0 26px; letter-spacing: .02em;
+  animation: fadeUp .9s 1.6s both;
+}
+.hero p.lede{
+  font-size: 18.5px; max-width: 540px; color: var(--ink-soft);
+  line-height: 1.7; margin-bottom: 36px;
+  animation: fadeUp .9s 1.75s both;
+}
+.hero .cta-row{
+  display: flex; gap: 16px; flex-wrap: wrap; align-items: center;
+  margin-bottom: 32px;
+  animation: fadeUp .9s 1.9s both;
+}
+.hero .meta-row{
+  display: flex; gap: 18px; flex-wrap: nowrap;
+  font-size: 13.5px; color: var(--ink-soft);
+  animation: fadeUp .9s 2.05s both;
+}
+.hero .meta-row span{
+  display: inline-flex; align-items: center; gap: 8px;
+  white-space: nowrap; min-width: 0;
+}
+.hero .meta-row svg{ width: 16px; height: 16px; color: var(--saffron); flex-shrink: 0; }
+@media (max-width: 480px){
+  .hero .meta-row{ gap: 10px; font-size: 11.5px; }
+  .hero .meta-row span{ gap: 6px; }
+  .hero .meta-row svg{ width: 13px; height: 13px; }
+}
+@media (max-width: 340px){
+  .hero .meta-row{ gap: 8px; font-size: 10.5px; }
+}
+
+/* Yantra stage */
+.yantra-stage{
+  position: relative;
+  width: 100%; max-width: 500px; margin-left: auto;
+  aspect-ratio: 1; pointer-events: none;
+  animation: yantraEnter 1.2s 1s both;
+}
+@keyframes yantraEnter{
+  from{ opacity: 0; transform: scale(.94); }
+  to  { opacity: 1; transform: scale(1); }
+}
+.yantra{ position: absolute; inset: 0; width: 100%; height: 100%; }
+.yantra .draw{
+  stroke-dasharray: var(--len, 1500);
+  stroke-dashoffset: var(--len, 1500);
+  animation: drawIn 2.6s 1.3s ease-out forwards;
+}
+.yantra .draw.d-2{ animation-delay: 1.6s; }
+.yantra .draw.d-3{ animation-delay: 1.9s; }
+.yantra .draw.d-4{ animation-delay: 2.2s; }
+.yantra .draw.d-5{ animation-delay: 2.5s; }
+@keyframes drawIn{ to{ stroke-dashoffset: 0; } }
+
+.yantra .layer{ transform-origin: center; }
+.yantra .l-outer{ animation: spin 90s linear infinite; }
+.yantra .l-mid{   animation: spin 120s linear infinite reverse; }
+.yantra .l-inner{ animation: spin 150s linear infinite; }
+
+/* Zodiac signs — stagger fade-in clockwise from Aries, then gentle pulse */
+.yantra .zodiac-band .zsign{
+  opacity: 0;
+  transform-origin: center;
+  animation: zodiacIn .55s cubic-bezier(.2,.8,.2,1) forwards;
+}
+.yantra .zodiac-band .zs-1{  animation-delay: 2.6s; }
+.yantra .zodiac-band .zs-2{  animation-delay: 2.7s; }
+.yantra .zodiac-band .zs-3{  animation-delay: 2.8s; }
+.yantra .zodiac-band .zs-4{  animation-delay: 2.9s; }
+.yantra .zodiac-band .zs-5{  animation-delay: 3.0s; }
+.yantra .zodiac-band .zs-6{  animation-delay: 3.1s; }
+.yantra .zodiac-band .zs-7{  animation-delay: 3.2s; }
+.yantra .zodiac-band .zs-8{  animation-delay: 3.3s; }
+.yantra .zodiac-band .zs-9{  animation-delay: 3.4s; }
+.yantra .zodiac-band .zs-10{ animation-delay: 3.5s; }
+.yantra .zodiac-band .zs-11{ animation-delay: 3.6s; }
+.yantra .zodiac-band .zs-12{ animation-delay: 3.7s; }
+@keyframes zodiacIn{
+  from{ opacity: 0; transform: scale(.4); }
+  to{   opacity: 1; transform: scale(1); }
+}
+/* Gentle hover lift on each zodiac glyph */
+.yantra-stage .zsign{ transition: transform .35s cubic-bezier(.2,.8,.2,1); transform-origin: center; transform-box: fill-box; }
+.yantra-stage .zsign use{ transition: filter .3s ease; }
+.yantra-stage:hover .zsign circle{ filter: drop-shadow(0 0 6px rgba(220,89,31,.5)); }
+.yantra-stage .zsign:hover{ transform: scale(1.18); }
+.yantra-stage .zsign:hover circle{ fill: #FCE9C3; stroke: #8B2F12; stroke-width: 1.3; opacity: 1; }
+.yantra-stage .zsign:hover use{ filter: drop-shadow(0 0 8px rgba(184,67,26,.6)); }
+.yantra .l-bindu{ animation: pulse 3.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes spin{ to{ transform: rotate(360deg); } }
+@keyframes pulse{ 0%,100%{ opacity:.7; transform: scale(1); } 50%{ opacity:1; transform: scale(1.18); } }
+
+/* Cursor-following gleam */
+.yantra-gleam{
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(254,215,167,.4), transparent 40%);
+  opacity: 0; transition: opacity .35s;
+}
+.yantra-stage:hover .yantra-gleam{ opacity: 1; }
+
+/* Hero scroll cue */
+.scroll-cue{
+  position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; letter-spacing: .3em; text-transform: uppercase;
+  color: var(--saffron-deep); display: flex; flex-direction: column;
+  align-items: center; gap: 10px; opacity: 0;
+  animation: fadeUp .9s 2.2s forwards;
+}
+.scroll-cue::after{
+  content: ''; width: 1px; height: 32px;
+  background: linear-gradient(180deg, var(--saffron), transparent);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown{ 0%{ height: 0; } 100%{ height: 32px; opacity: 0; } }
+
+@media (max-width: 880px){
+  .hero{ padding: 64px 0 88px; }
+  .hero-grid{ grid-template-columns: 1fr; gap: 48px; }
+  .yantra-stage{ max-width: 340px; margin: 0 auto; }
+  .scroll-cue{ display: none; }
+}
+
+/* ============================================================
+   SANSKRIT VERSE (section opener)
+============================================================ */
+.shloka{
+  padding: 80px 0;
+  background: var(--paper);
+  text-align: center;
+}
+.shloka-deva{
+  font-family: var(--font-deva); font-style: italic;
+  font-size: clamp(22px, 3vw, 32px);
+  color: var(--saffron-deep);
+  margin-bottom: 14px;
+  letter-spacing: .02em;
+}
+.shloka-trans{
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--ink-soft);
+  max-width: 540px; margin: 0 auto;
+}
+.shloka-source{
+  font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--ink-mute); margin-top: 14px; font-weight: 600;
+}
+
+/* ============================================================
+   MANUSCRIPT INTRO — Three things
+============================================================ */
+.manuscript{
+  padding: 100px 0;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.sec-head{ text-align: center; max-width: 660px; margin: 0 auto 56px; }
+.sec-head .eyebrow{ margin-bottom: 22px; }
+.sec-head h2{ margin-bottom: 16px; }
+.sec-head p{ font-size: 17px; color: var(--ink-soft); line-height: 1.65; }
+
+.manuscript-grid{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+}
+.ms-stat{ text-align: center; padding: 0 12px; }
+.ms-num{
+  font-family: var(--font-yatra); font-size: 72px; line-height: 1;
+  color: var(--saffron-deep); margin-bottom: 8px;
+  position: relative; display: inline-block;
+}
+.ms-num::after{
+  content: ''; position: absolute; bottom: -10px; left: 25%; right: 25%;
+  height: 1px; background: linear-gradient(90deg, transparent, var(--saffron), transparent);
+}
+.ms-num-en{
+  font-family: var(--font-display); font-style: italic;
+  font-size: 14px; color: var(--peacock);
+  margin: 18px 0 10px; letter-spacing: .04em;
+}
+.ms-label{
+  font-size: 11px; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--saffron-deep); font-weight: 700; margin-bottom: 14px;
+}
+.ms-stat p{ font-size: 14.5px; color: var(--ink-soft); line-height: 1.65; max-width: 280px; margin: 0 auto; }
+@media (max-width: 760px){
+  .manuscript-grid{ grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* ============================================================
+   FOUR DOSHAS
+============================================================ */
+.doshas{
+  padding: 110px 0;
+  background: var(--paper);
+}
+.dosha-grid{
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px;
+  max-width: 1000px; margin: 0 auto;
+}
+.dosha{
+  position: relative;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 40px 38px 36px;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s, border-color .4s;
+  overflow: hidden;
+}
+.dosha::before{
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--saffron-bright), var(--saffron-deep));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+.dosha:hover{
+  transform: translateY(-6px);
+  border-color: var(--saffron);
+  box-shadow: 0 28px 56px rgba(139,47,18,.12);
+}
+.dosha:hover::before{ transform: scaleX(1); }
+
+.dosha-icon{
+  width: 100px; height: 100px;
+  margin: 0 0 26px;
+  position: relative;
+}
+.dosha-icon svg{ width: 100%; height: 100%; display: block; }
+
+/* Per-dosha hover micro-animations — all icons spin on hover (consistent behavior) */
+/* The svg root rotates as a whole, while inner details keep their orientation */
+.dosha .dosha-icon svg{
+  transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  transform-origin: center;
+}
+.dosha:hover .dosha-icon svg{
+  animation: spin-icon 6s linear infinite;
+}
+@keyframes spin-icon{ to{ transform: rotate(360deg); } }
+
+/* Plus a small inner emphasis on the central glyph as it spins */
+.dosha:hover .icon-mars,
+.dosha:hover .icon-snake,
+.dosha:hover .icon-saturn-rings{
+  filter: drop-shadow(0 0 4px rgba(220,89,31,.4));
+}
+.dosha:hover .icon-tree-leaves{
+  animation: rustle 2.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+@keyframes rustle{
+  0%, 100%{ transform: rotate(0); }
+  25%{ transform: rotate(2deg); }
+  75%{ transform: rotate(-2deg); }
+}
+
+.dosha h3{
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: 30px; color: var(--saffron-deep); margin-bottom: 4px; line-height: 1.15;
+}
+.dosha-deva{
+  font-family: var(--font-deva); font-size: 15px;
+  color: var(--ink-mute); margin-bottom: 8px;
+}
+.dosha-meta{
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--peacock); font-weight: 700; margin-bottom: 18px;
+}
+.dosha p{ font-size: 14.5px; color: var(--ink-soft); line-height: 1.7; }
+
+.dosha-cta-row{ text-align: center; margin-top: 56px; }
+@media (max-width: 760px){
+  .dosha-grid{ grid-template-columns: 1fr; }
+  .dosha{ padding: 32px 28px 28px; }
+  .dosha-icon{ width: 88px; height: 88px; }
+}
+
+/* ============================================================
+   REVEALS — What's blocking you
+============================================================ */
+.reveals{
+  padding: 110px 0;
+  background: var(--ink-deep);
+  color: #FFFFFF;
+  position: relative; overflow: hidden;
+}
+.reveals::before{
+  content: ''; position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(254,215,167,.10), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(220,89,31,.06), transparent 60%);
+  pointer-events: none;
+}
+.reveals .sec-head h2{ color: #FFFFFF; }
+.reveals .sec-head h2 em{ color: var(--saffron-pale); }
+.reveals .sec-head p{ color: rgba(255,255,255,.78); }
+.reveals .eyebrow{ color: var(--saffron-pale); }
+.reveals .eyebrow::before, .reveals .eyebrow::after{ background: linear-gradient(90deg, transparent, var(--saffron-pale), transparent); }
+
+.reveal-rows{ max-width: 920px; margin: 0 auto; }
+.reveal-row{
+  display: grid; grid-template-columns: 1fr 60px 1fr;
+  gap: 36px; align-items: center;
+  padding: 32px 0;
+  border-bottom: 1px solid rgba(254,215,167,.12);
+  transition: padding .3s;
+}
+.reveal-row:last-child{ border-bottom: none; }
+.reveal-row:hover{ padding-left: 12px; padding-right: 12px; }
+.reveal-row:hover .glyph{ transform: rotate(360deg); }
+.reveal-row .q{
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(20px, 2.4vw, 24px); color: var(--saffron-pale);
+  text-align: right; line-height: 1.35;
+}
+.reveal-row .glyph{
+  width: 56px; height: 56px;
+  border-radius: 50%; border: 1px solid rgba(254,215,167,.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--saffron-pale);
+  transition: transform .8s ease;
+  margin: 0 auto;
+}
+.reveal-row .glyph svg{ width: 26px; height: 26px; }
+.reveal-row .a{
+  font-size: 15px; color: rgba(255,255,255,.85); line-height: 1.65;
+}
+@media (max-width: 720px){
+  .reveal-row{ grid-template-columns: 1fr; gap: 14px; padding: 28px 0; text-align: left; }
+  .reveal-row .q{ text-align: left; font-size: 21px; }
+  .reveal-row .glyph{ display: none; }
+}
+
+/* ============================================================
+   FORM — Birth Coordinates
+============================================================ */
+.form-section{
+  padding: 110px 0;
+  background: var(--paper);
+}
+.form-card{
+  max-width: 600px; margin: 0 auto;
+  background: var(--paper-3);
+  border-radius: 6px;
+  padding: 56px 56px 48px;
+  position: relative;
+  box-shadow: 0 1px 0 var(--line-deep), 0 32px 64px rgba(139,47,18,.10), 0 4px 12px rgba(139,47,18,.05);
+}
+.form-card::before, .form-card::after{
+  content: ''; position: absolute;
+  width: 30px; height: 30px;
+  border: 2px solid var(--saffron-deep); opacity: .4;
+}
+.form-card::before{ top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.form-card::after{ bottom: -1px; right: -1px; border-left: none; border-top: none; }
+
+.form-eyebrow{ display: block; text-align: center; margin: 0 auto 16px; }
+.form-card h2{ text-align: center; margin-bottom: 10px; font-size: clamp(28px, 4vw, 38px); }
+.form-card .lede{
+  text-align: center; font-size: 15.5px; color: var(--ink-soft);
+  max-width: 480px; margin: 0 auto 32px; line-height: 1.65;
+}
+
+/* Live preview chips — appear as user types */
+.live-preview{
+  min-height: 0;
+  display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;
+  margin-bottom: 0;
+  padding: 0;
+  transition: min-height .3s, margin-bottom .3s, padding .3s;
+}
+.live-preview:has(.preview-chip.show){
+  min-height: 44px;
+  margin-bottom: 18px;
+  padding: 6px 0;
+}
+.preview-chip{
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px;
+  background: var(--peacock-pale);
+  border: 1px solid var(--peacock-soft);
+  border-radius: 99px;
+  color: var(--peacock); font-size: 12.5px; font-weight: 600;
+  letter-spacing: .04em;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity .3s, transform .3s;
+}
+.preview-chip.show{ opacity: 1; transform: translateY(0); }
+.preview-chip svg{ width: 14px; height: 14px; }
+.preview-chip b{ color: var(--peacock); font-weight: 700; }
+
+.b-field{ margin-bottom: 18px; position: relative; }
+.b-field label{
+  display: block; font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--saffron-deep); font-weight: 700;
+  margin-bottom: 7px;
+}
+.b-field label .opt{
+  font-weight: 500; letter-spacing: .04em; text-transform: none;
+  color: var(--ink-mute); font-size: 11.5px; margin-left: 6px;
+}
+.b-field input{
+  width: 100%;
+  height: 50px;                        /* uniform height across all input types */
+  padding: 0 16px;                     /* vertical centering via height + line-height */
+  line-height: 50px;                   /* matches height so date/time text doesn't collapse */
+  background: var(--paper-2);
+  border: 1.5px solid transparent; border-radius: 6px;
+  font-family: var(--font-body); font-size: 15.5px; color: var(--ink);
+  transition: all .2s;
+  box-sizing: border-box;
+  -webkit-appearance: none;            /* kill iOS native date/time chrome that bloats height */
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+/* iOS Safari date/time controls — force a consistent display when empty */
+.b-field input[type="date"],
+.b-field input[type="time"]{
+  display: block;
+  font-family: var(--font-body);
+  -webkit-appearance: none;
+  min-height: 50px;
+  text-align: left;
+  padding-right: 44px;                 /* room for the icon on the right */
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px 18px;
+}
+/* Calendar icon (saffron stroke) for date input — always visible on iOS too */
+.b-field input[type="date"]{
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8431A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='4' width='18' height='18' rx='2' ry='2'/><line x1='16' y1='2' x2='16' y2='6'/><line x1='8' y1='2' x2='8' y2='6'/><line x1='3' y1='10' x2='21' y2='10'/></svg>");
+}
+/* Clock icon (saffron stroke) for time input */
+.b-field input[type="time"]{
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B8431A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/><polyline points='12 6 12 12 16 14'/></svg>");
+}
+/* On focus the field bg becomes white — keep icon visible */
+.b-field input[type="date"]:focus,
+.b-field input[type="time"]:focus{ background-color: #FFFFFF; }
+/* Hide native iOS/Android indicator since we provide our own — avoids double icon */
+.b-field input[type="date"]::-webkit-calendar-picker-indicator,
+.b-field input[type="time"]::-webkit-calendar-picker-indicator{
+  opacity: 0;
+  position: absolute; right: 0; width: 44px; height: 100%;
+  cursor: pointer;
+}
+/* Hint color for empty/invalid date/time fields */
+.b-field input[type="date"]:not(:focus):invalid::-webkit-datetime-edit,
+.b-field input[type="time"]:not(:focus):invalid::-webkit-datetime-edit{ color: var(--ink-mute); }
+.b-field input:focus{
+  outline: none; border-color: var(--saffron);
+  background: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(184,67,26,.08);
+}
+.b-field input::placeholder{ color: var(--ink-mute); }
+.b-field-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-submit{ width: 100%; padding: 18px; font-size: 16px; margin-top: 14px; }
+
+/* Bonus collapsible — personal-numbers add-on */
+.bonus-numbers{
+  margin: 14px 0 18px;
+  border: 1px dashed rgba(184,67,26,.35);
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(233,197,122,.08), transparent);
+  overflow: hidden;
+  transition: border-color .25s ease;
+}
+.bonus-numbers[open]{ border-color: rgba(184,67,26,.55); border-style: solid; }
+.bonus-numbers summary{
+  padding: 14px 18px;
+  cursor: pointer;
+  list-style: none;
+  display: flex; flex-direction: column; gap: 2px;
+  position: relative;
+}
+.bonus-numbers summary::-webkit-details-marker{ display: none; }
+.bonus-numbers summary::after{
+  content: '+';
+  position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 1.5px solid var(--saffron-deep); color: var(--saffron-deep);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 18px; line-height: 1;
+  transition: transform .25s ease, background .2s;
+}
+.bonus-numbers[open] summary::after{ content: '−'; transform: translateY(-50%) rotate(180deg); background: rgba(184,67,26,.08); }
+.bonus-title{ font-weight: 700; font-size: 14.5px; color: var(--ink); padding-right: 36px; }
+.bonus-tag{
+  display: inline-block; margin-left: 6px;
+  font-size: 10px; font-weight: 800; letter-spacing: .12em;
+  padding: 2px 7px; border-radius: 99px;
+  background: rgba(75,202,176,.18); color: #1f7a6a;
+}
+.bonus-sub{ font-size: 12.5px; color: var(--ink-soft); padding-right: 36px; line-height: 1.45; }
+.bonus-grid{
+  padding: 4px 18px 18px;
+  border-top: 1px solid rgba(184,67,26,.12);
+  margin-top: 10px;
+}
+.bonus-grid .b-field{ margin-bottom: 14px; }
+.bonus-grid .b-field:last-child{ margin-bottom: 4px; }
+
+.form-trust{
+  margin-top: 20px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+  font-size: 11px; color: var(--ink-mute); text-align: center;
+}
+.form-trust .item{ padding: 8px 4px; border-right: 1px solid var(--line-soft); }
+.form-trust .item:last-child{ border-right: none; }
+.form-trust b{
+  display: block; color: var(--saffron-deep); font-size: 12px;
+  margin-bottom: 2px; font-weight: 700;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+
+/* Trust badges — clean brand-faithful payment marks on white cards */
+.form-pay{
+  margin-top: 26px; padding-top: 22px;
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+}
+.trust-header{
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 600;
+  color: var(--ink-soft);
+  letter-spacing: .14em; text-transform: uppercase;
+  margin: 0 0 14px;
+}
+.trust-row{
+  display: flex; justify-content: center; align-items: center;
+  gap: 10px; flex-wrap: wrap;
+}
+.tb{
+  background: #FFFFFF;
+  border: 1px solid #E8DEC3;
+  border-radius: 6px;
+  width: 78px; height: 46px;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(139, 47, 18, 0.05);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.tb:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(139,47,18,.10);
+  border-color: #D9C9A0;
+}
+.tb svg{ display: block; }
+.trust-by{
+  margin-top: 14px; font-size: 11px; color: var(--mute);
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  letter-spacing: .02em;
+}
+.trust-by .razor-tag{
+  display: inline-flex; align-items: center; gap: 4px;
+  font-weight: 700; color: #2D6FF2; letter-spacing: -.005em;
+}
+.trust-by .razor-tag::before{
+  content: ''; width: 9px; height: 9px;
+  background: #2D6FF2;
+  clip-path: polygon(0 100%, 38% 100%, 100% 0, 62% 0);
+}
+
+@media (max-width: 480px){
+  .trust-row{ gap: 7px; }
+  .tb{ width: 68px; height: 42px; }
+}
+
+@media (max-width: 560px){
+  .form-card{ padding: 40px 24px 32px; }
+  .b-field-row{ grid-template-columns: 1fr; }
+  .form-trust{ grid-template-columns: 1fr; }
+  .form-trust .item{ border-right: none; border-bottom: 1px solid var(--line-soft); padding: 9px; }
+  .form-trust .item:last-child{ border-bottom: none; }
+}
+
+.b-suggest{
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 5;
+  margin-top: 4px; background: #FFFFFF;
+  border: 1px solid var(--line); border-radius: 6px;
+  max-height: 220px; overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(139,47,18,.12);
+  display: none;
+}
+.b-suggest.show{ display: block; }
+.b-suggest div{
+  padding: 11px 16px; font-size: 14px; cursor: pointer;
+  border-bottom: 1px solid var(--line-soft); color: var(--ink);
+}
+.b-suggest div:last-child{ border-bottom: none; }
+.b-suggest div:hover{ background: var(--paper-2); color: var(--saffron-deep); }
+
+/* ============================================================
+   THE EXCHANGE (pricing — reframed)
+============================================================ */
+.exchange{
+  padding: 120px 0;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.exchange-card{
+  max-width: 760px; margin: 0 auto;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 60px 56px 52px;
+  position: relative;
+  box-shadow: 0 32px 80px rgba(139,47,18,.10);
+}
+.exchange-card::before{
+  content: '✦'; position: absolute; top: -16px; left: 50%; transform: translateX(-50%);
+  background: var(--paper-2); color: var(--saffron-bright);
+  font-size: 22px; padding: 0 16px;
+}
+
+.exchange-shloka{
+  text-align: center; margin-bottom: 36px;
+  padding-bottom: 32px; border-bottom: 1px solid var(--line-soft);
+}
+.exchange-shloka .deva-line{
+  font-family: var(--font-deva); font-style: italic;
+  font-size: 22px; color: var(--saffron-deep);
+  margin-bottom: 8px;
+}
+.exchange-shloka .trans{
+  font-family: var(--font-display); font-style: italic;
+  font-size: 15px; color: var(--ink-soft);
+}
+
+.exchange-anchors{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+  margin-bottom: 36px;
+}
+.exchange-anchor{
+  background: var(--paper-2); border-radius: 6px; padding: 18px 20px;
+}
+.exchange-anchor .label{
+  font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink-mute); font-weight: 700; margin-bottom: 4px;
+}
+.exchange-anchor .val{
+  font-family: var(--font-display); font-style: italic;
+  font-size: 24px; color: var(--ink); text-decoration: line-through;
+  text-decoration-color: var(--saffron-bright); text-decoration-thickness: 2px;
+}
+
+.exchange-main{ text-align: center; margin-bottom: 36px; }
+.exchange-main .label{
+  font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+  color: var(--saffron-deep); font-weight: 700; margin-bottom: 8px;
+}
+.exchange-price{
+  font-family: var(--font-yatra); font-size: 92px;
+  color: var(--saffron-deep); line-height: 1;
+}
+.exchange-tag{
+  font-family: var(--font-display); font-style: italic;
+  font-size: 19px; color: var(--ink-mute); margin-top: 8px;
+}
+
+.exchange-incl{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 14px 36px;
+  margin-bottom: 40px;
+}
+.exchange-incl li{
+  list-style: none; display: flex; align-items: flex-start; gap: 12px;
+  font-size: 14.5px; color: var(--ink-soft); line-height: 1.55;
+}
+.exchange-incl li::before{
+  content: ''; flex-shrink: 0; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--saffron-paler);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23B8431A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'/></svg>");
+  background-repeat: no-repeat; background-position: center;
+  margin-top: 1px;
+}
+.exchange-cta{ text-align: center; }
+.exchange-cta .btn{ font-size: 17px; padding: 18px 40px; }
+.exchange-cta .sub{
+  margin-top: 16px; font-size: 12.5px; color: var(--ink-mute); letter-spacing: .04em;
+}
+
+@media (max-width: 640px){
+  .exchange-card{ padding: 44px 28px 36px; }
+  .exchange-anchors, .exchange-incl{ grid-template-columns: 1fr; }
+  .exchange-price{ font-size: 72px; }
+}
+
+/* ============================================================
+   TESTIMONIALS — with lotus stars
+============================================================ */
+.testimonials{ padding: 110px 0; background: var(--paper); }
+.testimonial-grid{
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  max-width: 1100px; margin: 0 auto;
+}
+.testimonial{
+  position: relative;
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 44px 32px 32px;
+  transition: transform .35s, box-shadow .35s;
+}
+.testimonial:hover{ transform: translateY(-3px); box-shadow: 0 18px 40px rgba(139,47,18,.10); }
+.testimonial::before{
+  content: '"';
+  position: absolute; top: -10px; left: 24px;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: 88px; color: var(--saffron-pale); line-height: 1;
+}
+
+.lotus-stars{
+  display: flex; gap: 4px; margin-bottom: 18px; position: relative;
+}
+.lotus-stars svg{ width: 16px; height: 16px; color: var(--saffron-bright); }
+
+.testimonial .quote{
+  font-family: var(--font-display); font-style: italic;
+  font-size: 17px; line-height: 1.6; color: var(--ink);
+  margin: 0 0 22px;
+}
+.testimonial .author{
+  display: flex; flex-direction: column; gap: 2px;
+  border-top: 1px solid var(--line-soft); padding-top: 18px;
+}
+.testimonial .author .name{
+  font-family: var(--font-script); font-size: 24px;
+  color: var(--saffron-deep); line-height: 1;
+}
+.testimonial .author .place{
+  font-size: 12px; color: var(--ink-mute); letter-spacing: .04em;
+  margin-top: 4px;
+}
+@media (max-width: 880px){ .testimonial-grid{ grid-template-columns: 1fr; max-width: 480px; } }
+
+/* ============================================================
+   PROMISE / NOTE
+============================================================ */
+.promise{
+  padding: 110px 0;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+}
+.promise-card{
+  max-width: 800px; margin: 0 auto;
+  background:
+    linear-gradient(135deg, transparent 18px, var(--paper-3) 18px) top left,
+    linear-gradient(-135deg, transparent 18px, var(--paper-3) 18px) top right,
+    linear-gradient(45deg, transparent 18px, var(--paper-3) 18px) bottom left,
+    linear-gradient(-45deg, transparent 18px, var(--paper-3) 18px) bottom right;
+  background-size: 50% 50%;
+  background-repeat: no-repeat;
+  padding: 64px 68px;
+  position: relative;
+  box-shadow: 0 20px 48px rgba(139,47,18,.10);
+}
+.promise-label{
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: var(--paper-2); padding: 0 18px;
+  font-size: 11px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--saffron-deep); font-weight: 700;
+}
+.promise-quote{
+  font-family: var(--font-display); font-style: italic;
+  font-size: clamp(22px, 2.6vw, 27px); line-height: 1.5;
+  color: var(--ink); margin-bottom: 24px;
+  position: relative;
+}
+.promise-quote::first-letter{
+  font-family: var(--font-yatra);
+  font-size: 64px; color: var(--saffron-deep);
+  float: left; line-height: 1; margin-right: 12px; margin-top: 6px;
+}
+.promise-card p{
+  font-size: 16px; line-height: 1.8; color: var(--ink-soft);
+  margin-bottom: 16px;
+}
+.promise-sig{
+  margin-top: 36px; padding-top: 28px;
+  border-top: 1px solid var(--line-soft);
+  display: flex; align-items: center; gap: 18px;
+}
+
+/* SVG calligraphy monogram */
+.monogram{
+  width: 84px; height: 84px; flex-shrink: 0;
+  position: relative;
+}
+.monogram svg{ width: 100%; height: 100%; }
+.monogram .ring{ animation: spin 28s linear infinite; transform-origin: center; }
+
+.promise-sig-text .name{
+  font-family: var(--font-script); font-weight: 700;
+  font-size: 28px; color: var(--saffron-deep); line-height: 1;
+}
+.promise-sig-text .role{
+  font-size: 12px; color: var(--ink-mute);
+  letter-spacing: .04em; margin-top: 6px;
+}
+.promise-shubham{
+  margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+  text-align: center;
+}
+.promise-shubham .deva-line{
+  font-family: var(--font-deva); font-size: 19px;
+  color: var(--saffron-deep); margin-bottom: 6px;
+}
+.promise-shubham .trans-line{
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--ink-mute); font-weight: 600;
+}
+@media (max-width: 640px){ .promise-card{ padding: 48px 28px; } }
+
+/* ============================================================
+   FAQ
+============================================================ */
+.faq-section{ padding: 110px 0; background: var(--paper); }
+.faq{ max-width: 760px; margin: 0 auto; }
+.faq details{
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: border-color .25s, box-shadow .25s;
+}
+.faq details[open]{
+  border-color: var(--saffron);
+  box-shadow: 0 8px 24px rgba(139,47,18,.06);
+}
+.faq summary{
+  cursor: pointer; padding: 22px 28px;
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+  font-size: 19px; color: var(--ink);
+  display: flex; align-items: center; justify-content: space-between;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker{ display: none; }
+.faq summary::after{
+  content: '+'; font-family: var(--font-display); font-style: normal;
+  color: var(--saffron); font-size: 28px; font-weight: 300;
+  transition: transform .25s;
+}
+.faq details[open] summary::after{ content: '−'; transform: rotate(180deg); }
+.faq details p{
+  padding: 0 28px 26px; margin: 0;
+  font-size: 15px; line-height: 1.75; color: var(--ink-soft);
+}
+
+/* ============================================================
+   FINAL CTA — evening sky
+============================================================ */
+.final-cta{
+  padding: 130px 0;
+  background:
+    radial-gradient(circle at 50% 25%, rgba(220,89,31,.20), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(184,67,26,.10), transparent 50%),
+    radial-gradient(circle at 20% 90%, rgba(139,47,18,.08), transparent 60%),
+    var(--ink-darkest);
+  color: #FFFFFF; text-align: center; position: relative; overflow: hidden;
+}
+.final-stars{
+  position: absolute; inset: 0; pointer-events: none;
+}
+.final-stars circle{ fill: var(--saffron-pale); }
+
+.final-cta-inner{ position: relative; z-index: 1; max-width: 660px; margin: 0 auto; }
+.final-cta .eyebrow{ color: var(--saffron-pale); margin-bottom: 30px; }
+.final-cta .eyebrow::before, .final-cta .eyebrow::after{ background: linear-gradient(90deg, transparent, var(--saffron-pale), transparent); }
+.final-cta .deva-line{
+  font-family: var(--font-deva); font-style: italic;
+  font-size: 22px; color: var(--saffron-pale);
+  margin-bottom: 24px;
+}
+.final-cta h2{
+  color: #FFFFFF; margin-bottom: 18px;
+  font-size: clamp(36px, 5.4vw, 56px);
+}
+.final-cta h2 em{ color: var(--saffron-pale); }
+.final-cta p{
+  color: rgba(255,255,255,.8); font-size: 17px;
+  max-width: 520px; margin: 0 auto 36px; line-height: 1.65;
+}
+.final-cta .btn-primary{ font-size: 17px; padding: 18px 40px; }
+.final-cta .micro{
+  margin-top: 22px; font-size: 12px; color: rgba(255,255,255,.6);
+  letter-spacing: .14em; text-transform: uppercase;
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer.b-foot{
+  background: var(--ink-darkest);
+  color: rgba(255,255,255,.7);
+  padding: 80px 0 32px;
+  font-size: 14px; position: relative;
+}
+.foot-mantra{
+  text-align: center; padding-bottom: 56px; margin-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.foot-mantra .deva-line{
+  font-family: var(--font-deva);
+  font-size: clamp(18px, 2.4vw, 24px);
+  color: var(--saffron-pale);
+  margin-bottom: 12px; letter-spacing: .03em;
+}
+.foot-mantra .trans-line{
+  font-size: 12px; letter-spacing: .24em; text-transform: uppercase;
+  color: rgba(255,255,255,.55); font-weight: 600;
+}
+.foot-grid{
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 56px; padding-bottom: 36px;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.foot-brand .brand-text{ color: var(--saffron-pale); }
+.foot-brand .brand-text b{ color: var(--saffron-pale); }
+.foot-brand .brand-deva{ color: rgba(254,215,167,.6); }
+.foot-brand p{
+  margin-top: 16px; line-height: 1.75;
+  color: rgba(255,255,255,.62); max-width: 360px;
+}
+.b-foot h5{
+  font-family: var(--font-body); font-size: 11px; letter-spacing: .24em;
+  text-transform: uppercase; color: var(--saffron-pale);
+  margin-bottom: 18px; font-weight: 700;
+}
+.b-foot ul{ list-style: none; }
+.b-foot ul li{ margin-bottom: 10px; }
+.b-foot ul a{ color: rgba(255,255,255,.78); transition: color .15s; }
+.b-foot ul a:hover{ color: #FFFFFF; }
+.foot-bottom{
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 12px;
+  font-size: 12px; color: rgba(255,255,255,.5);
+}
+@media (max-width: 760px){ .foot-grid{ grid-template-columns: 1fr; gap: 40px; } }
+
+/* ============================================================
+   OVERLAYS
+============================================================ */
+.b-overlay{
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(26,8,5,.86);
+  backdrop-filter: blur(12px);
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.b-overlay.show{ display: flex; }
+.overlay-card{
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 60px 52px;
+  max-width: 480px; width: 100%;
+  text-align: center;
+  box-shadow: 0 36px 96px rgba(0,0,0,.55);
+  position: relative;
+}
+.overlay-card::before, .overlay-card::after{
+  content: ''; position: absolute; width: 30px; height: 30px;
+  border: 2px solid var(--saffron-deep); opacity: .35;
+}
+.overlay-card::before{ top: 4px; left: 4px; border-right: none; border-bottom: none; }
+.overlay-card::after{ bottom: 4px; right: 4px; border-left: none; border-top: none; }
+
+.yantra-spinner{
+  width: 96px; height: 96px; margin: 0 auto 32px; position: relative;
+}
+.yantra-spinner svg{ width: 100%; height: 100%; }
+.yantra-spinner .l-outer{ animation: spin 5s linear infinite; transform-origin: center; }
+.yantra-spinner .l-mid{   animation: spin 7s linear infinite reverse; transform-origin: center; }
+.yantra-spinner .l-inner{ animation: spin 11s linear infinite; transform-origin: center; }
+.yantra-spinner .l-bindu{ animation: pulse 1.8s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+
+.overlay-card h3{ margin-bottom: 14px; font-size: 26px; }
+.overlay-card p{ color: var(--ink-soft); font-size: 15px; }
+.overlay-card .check{
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--saffron-paler); color: var(--saffron-deep);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 22px; font-size: 32px; font-weight: 700;
+}
+.overlay-card .download-btn{ margin-top: 24px; }
+.overlay-card .order{
+  margin-top: 22px; font-size: 11.5px; color: var(--ink-mute);
+  font-family: 'SF Mono', Menlo, monospace; letter-spacing: .04em;
+}
+.overlay-card .err-actions{ margin-top: 24px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ===== Preview overlay (free chart glimpse before payment) ===== */
+.preview-overlay{ padding: 0; align-items: flex-start; overflow-y: auto; }
+.preview-overlay.show{ display: flex; }
+.preview-card{
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 56px 52px 44px;
+  width: 100%; max-width: 640px;
+  margin: 40px auto;
+  position: relative; box-sizing: border-box;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(26,8,5,.4);
+}
+.preview-card::before, .preview-card::after{
+  content: ''; position: absolute; width: 36px; height: 36px;
+  border: 2px solid var(--saffron-deep); opacity: .35; pointer-events: none;
+}
+.preview-card::before{ top: 6px; left: 6px; border-right: none; border-bottom: none; }
+.preview-card::after{ bottom: 6px; right: 6px; border-left: none; border-top: none; }
+
+.preview-close{
+  position: absolute; top: 14px; right: 14px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: transparent; border: 1px solid var(--line);
+  color: var(--ink-soft); font-size: 22px; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background .2s, color .2s, border-color .2s;
+  z-index: 2;
+}
+.preview-close:hover{ background: rgba(184,67,26,.08); color: var(--saffron-deep); border-color: var(--saffron); }
+
+.preview-eyebrow{
+  font-family: var(--font-body);
+  font-size: 11px; font-weight: 700;
+  color: var(--saffron-deep);
+  letter-spacing: .2em; text-transform: uppercase;
+  text-align: center; margin-bottom: 14px;
+}
+.preview-headline{
+  font-family: var(--font-display); font-weight: 500;
+  font-size: 30px; line-height: 1.18; letter-spacing: -.005em;
+  color: var(--ink); text-align: center;
+  margin: 0 0 10px;
+}
+.preview-headline em{ color: var(--saffron); font-style: italic; }
+.preview-meta{
+  text-align: center; color: var(--ink-mute);
+  font-size: 13.5px; margin: 0 0 22px;
+  letter-spacing: .02em;
+}
+
+.preview-chips{
+  display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.preview-chips .chip{
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: 999px;
+  background: rgba(184,67,26,.06);
+  border: 1px solid rgba(184,67,26,.18);
+  font-size: 12.5px; font-weight: 600; color: var(--ink);
+}
+.preview-chips .chip b{ color: var(--saffron-deep); font-weight: 700; }
+
+.preview-summary{
+  background: var(--paper-3);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 26px;
+}
+.preview-summary-text{
+  font-family: var(--font-display);
+  font-size: 16px; line-height: 1.55;
+  color: var(--ink); margin: 0;
+  text-align: center; font-style: italic;
+}
+.preview-summary-text b{
+  font-weight: 600; font-style: normal;
+  color: var(--saffron-deep);
+}
+
+.preview-locked-grid{
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+  margin-bottom: 28px;
+}
+.locked-tile{
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 16px 14px;
+  position: relative; overflow: hidden;
+}
+.locked-tile::before{
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, transparent 60%, rgba(184,67,26,.05));
+  pointer-events: none;
+}
+.lock-icon{
+  font-size: 14px; opacity: .55; margin-bottom: 6px;
+}
+.locked-label{
+  font-family: var(--font-display); font-weight: 500;
+  font-size: 15px; color: var(--saffron-deep);
+  margin-bottom: 4px;
+}
+.locked-blur{
+  font-size: 12px; color: var(--ink-soft);
+  line-height: 1.45; opacity: .85;
+  filter: blur(.4px);
+}
+
+.preview-cta-row{ text-align: center; }
+.preview-unlock{
+  width: 100%; max-width: 380px;
+  font-size: 16px; padding: 17px 28px;
+}
+
+.preview-foot{
+  text-align: center; margin-top: 18px;
+  font-size: 12.5px; color: var(--ink-mute);
+}
+.preview-edit-link{
+  color: var(--saffron-deep) !important;
+  font-weight: 600; text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.preview-edit-link:hover{ color: var(--saffron-bright) !important; }
+.preview-foot-sep{ margin: 0 8px; opacity: .5; }
+.preview-foot-trust{ color: var(--ink-mute); }
+
+@media (max-width: 560px){
+  .preview-card{ padding: 44px 22px 32px; margin: 20px auto; border-radius: 10px; }
+  .preview-headline{ font-size: 24px; }
+  .preview-locked-grid{ grid-template-columns: 1fr; gap: 10px; }
+  .preview-summary{ padding: 14px 16px; }
+  .preview-summary-text{ font-size: 15px; }
+  .preview-foot{ display: flex; flex-direction: column; gap: 4px; }
+  .preview-foot-sep{ display: none; }
+}
+
+/* Reveal-on-scroll */
+.reveal-fx{ opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.reveal-fx.in{ opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header class="b-head">
+  <div class="wrap b-head-inner">
+    <a href="/" class="brand" aria-label="AstroCalling">
+      <svg class="ac-logo" viewBox="0 0 400 400" width="34" height="34" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#B8431A" stroke-width="34" stroke-linecap="butt" fill="none">
+          <line x1="110" y1="335" x2="200" y2="70"/>
+          <line x1="200" y1="70"  x2="290" y2="335"/>
+        </g>
+        <path d="M 72 282 Q 200 210 328 282" stroke="#DC591F" stroke-width="14" stroke-linecap="round" fill="none"/>
+        <path d="M 200 168 L 210 196 L 236 200 L 210 204 L 200 232 L 190 204 L 164 200 L 190 196 Z" fill="#DC591F"/>
+        <path d="M 290 48 L 297 70 L 318 77 L 297 84 L 290 106 L 283 84 L 262 77 L 283 70 Z" fill="#B8431A"/>
+      </svg>
+      <span class="brand-text">Astro<b>Calling</b></span>
+      <span class="brand-deva">अष्ट्रोकॉलिंग</span>
+    </a>
+    <nav class="b-nav">
+      <a href="#doshas">Four Doshas</a>
+      <a href="#exchange">The Exchange</a>
+      <a href="#faq">Questions</a>
+      <a href="#form" class="nav-cta">Free Reading →</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero">
+  <!-- Krittika nakshatra (Pleiades) constellation pattern -->
+  <svg class="constellation" viewBox="0 0 1400 800" preserveAspectRatio="none" aria-hidden="true">
+    <g>
+      <line x1="180" y1="160" x2="320" y2="220"/>
+      <line x1="320" y1="220" x2="420" y2="180"/>
+      <line x1="420" y1="180" x2="540" y2="240"/>
+      <line x1="540" y1="240" x2="660" y2="200"/>
+      <circle cx="180" cy="160" r="2.4"/>
+      <circle cx="320" cy="220" r="2"/>
+      <circle cx="420" cy="180" r="2.4"/>
+      <circle cx="540" cy="240" r="2"/>
+      <circle cx="660" cy="200" r="2.4"/>
+    </g>
+    <g transform="translate(700 400)">
+      <line x1="100" y1="100" x2="200" y2="160"/>
+      <line x1="200" y1="160" x2="320" y2="120"/>
+      <line x1="320" y1="120" x2="420" y2="200"/>
+      <circle cx="100" cy="100" r="1.8"/>
+      <circle cx="200" cy="160" r="2.2"/>
+      <circle cx="320" cy="120" r="1.8"/>
+      <circle cx="420" cy="200" r="2.2"/>
+    </g>
+  </svg>
+
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow hero-eyebrow">वैदिक ज्योतिष &nbsp;·&nbsp; Vedic Astrology</span>
+        <h1>
+          <span class="word">What</span>
+          <span class="word">did</span>
+          <span class="word">the</span>
+          <span class="word"><em>sky</em></span>
+          <span class="word">look</span>
+          <span class="word">like</span>
+          <span class="word">when</span>
+          <span class="word">you arrived?</span>
+        </h1>
+        <div class="hero-subdeva">तुम्हारी जन्म-कुंडली. तुम्हारा सत्य.</div>
+        <p class="lede">
+          A complete Vedic chart reading &mdash; your <b style="color:var(--ink)">four major doshas</b>, your <b style="color:var(--ink)">dasha timeline</b>, and the planetary patterns shaping your life. Read in plain language, kept forever as a 30-page PDF. <em class="peacock">₹199 once</em>. Refundable for 7 days.
+        </p>
+        <div class="cta-row">
+          <a href="#form" class="btn btn-primary">
+            Preview My Chart &mdash; Free
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </a>
+          <a href="AstroCalling-Sample-Blueprint.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Sample report</a>
+        </div>
+        <div class="meta-row">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Three minutes</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Instant download</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.39 0 4.68.94 6.36 2.64"/></svg>7-day refund</span>
+        </div>
+      </div>
+
+      <!-- HAND-DRAWN SELF-CONSTRUCTING YANTRA -->
+      <div class="yantra-stage" id="yantraStage">
+        <div class="yantra-gleam"></div>
+        <svg class="yantra" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="bgG" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FED7A7" stop-opacity=".55"/>
+              <stop offset="55%" stop-color="#FED7A7" stop-opacity=".15"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+            <linearGradient id="goldH" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#DC591F"/>
+              <stop offset="55%" stop-color="#B8431A"/>
+              <stop offset="100%" stop-color="#4F1A0A"/>
+            </linearGradient>
+            <radialGradient id="binduG" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFE4C4"/>
+              <stop offset="40%" stop-color="#DC591F"/>
+              <stop offset="100%" stop-color="#8B2F12"/>
+            </radialGradient>
+
+            <!-- ============================================================
+                 ZODIAC SIGNS · Custom hand-drawn SVG line art
+                 32x32 viewBox · saffron stroke · iconic, distinctive
+            ============================================================ -->
+
+            <!-- ARIES — ram with curled horns -->
+            <symbol id="zod-aries" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 16 28 L 16 14"/>
+                <path d="M 16 14 Q 11 14 9 11 Q 7 7 11 6 Q 14 6 14 10 Q 14 12 12 12"/>
+                <path d="M 16 14 Q 21 14 23 11 Q 25 7 21 6 Q 18 6 18 10 Q 18 12 20 12"/>
+              </g>
+            </symbol>
+
+            <!-- TAURUS — bull head with crescent horns -->
+            <symbol id="zod-taurus" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="16" cy="20" r="6"/>
+                <path d="M 8 13 Q 7 8 11 7 Q 13 9 14 13"/>
+                <path d="M 24 13 Q 25 8 21 7 Q 19 9 18 13"/>
+              </g>
+            </symbol>
+
+            <!-- GEMINI — two pillars with crowns -->
+            <symbol id="zod-gemini" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="11" y1="7" x2="11" y2="25"/>
+                <line x1="21" y1="7" x2="21" y2="25"/>
+                <path d="M 7 7 Q 16 4 25 7"/>
+                <path d="M 7 25 Q 16 28 25 25"/>
+              </g>
+            </symbol>
+
+            <!-- CANCER — opposing curls (crab claws) -->
+            <symbol id="zod-cancer" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="2.4" fill="currentColor"/>
+                <circle cx="21" cy="21" r="2.4" fill="currentColor"/>
+                <path d="M 9 11 Q 5 13 5 19 Q 5 24 11 25"/>
+                <path d="M 23 21 Q 27 19 27 13 Q 27 8 21 7"/>
+              </g>
+            </symbol>
+
+            <!-- LEO — lion head with curled mane/tail -->
+            <symbol id="zod-leo" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="13" cy="13" r="6"/>
+                <path d="M 19 13 Q 27 13 27 21 Q 27 27 21 27 Q 17 27 17 23"/>
+              </g>
+            </symbol>
+
+            <!-- VIRGO — M with inward curl -->
+            <symbol id="zod-virgo" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 6 25 L 6 9 L 11 22 L 16 9 L 21 22 L 26 9 L 26 19 Q 26 24 22 24 Q 19 24 21 21"/>
+              </g>
+            </symbol>
+
+            <!-- LIBRA — balance scales -->
+            <symbol id="zod-libra" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="23" x2="27" y2="23"/>
+                <path d="M 6 17 Q 6 13 10 13 Q 14 13 14 17 L 6 17 Z" fill="currentColor" fill-opacity=".15"/>
+                <path d="M 18 17 Q 18 13 22 13 Q 26 13 26 17 L 18 17 Z" fill="currentColor" fill-opacity=".15"/>
+                <line x1="14" y1="13" x2="18" y2="13"/>
+                <circle cx="16" cy="13" r="1.5" fill="currentColor"/>
+              </g>
+            </symbol>
+
+            <!-- SCORPIO — body with curled stinger tail -->
+            <symbol id="zod-scorpio" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 4 26 L 4 10 L 9 22 L 14 10 L 19 22 L 24 10 L 24 23"/>
+                <path d="M 24 23 L 28 23 L 26 19" />
+              </g>
+            </symbol>
+
+            <!-- SAGITTARIUS — bow & arrow -->
+            <symbol id="zod-sagittarius" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="26" x2="26" y2="6"/>
+                <polyline points="18 6 26 6 26 14"/>
+                <line x1="11" y1="21" x2="15" y2="13"/>
+              </g>
+            </symbol>
+
+            <!-- CAPRICORN — goat-fish curl -->
+            <symbol id="zod-capricorn" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 6 24 L 6 10 L 11 16 L 13 10 L 16 16"/>
+                <path d="M 16 16 Q 24 16 26 21 Q 27 26 22 26 Q 18 26 18 22 Q 18 19 22 19"/>
+              </g>
+            </symbol>
+
+            <!-- AQUARIUS — two stacked water waves -->
+            <symbol id="zod-aquarius" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 4 12 Q 7 8 10 12 T 16 12 T 22 12 T 28 12"/>
+                <path d="M 4 20 Q 7 16 10 20 T 16 20 T 22 20 T 28 20"/>
+              </g>
+            </symbol>
+
+            <!-- PISCES — two fish curves linked -->
+            <symbol id="zod-pisces" viewBox="0 0 32 32">
+              <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 8 6 Q 3 16 8 26"/>
+                <path d="M 24 6 Q 29 16 24 26"/>
+                <line x1="6" y1="16" x2="26" y2="16"/>
+              </g>
+            </symbol>
+          </defs>
+
+          <circle cx="250" cy="250" r="240" fill="url(#bgG)"/>
+
+          <!-- Outer rotating band (slowest CW) — concentric rings + spoke divisions -->
+          <g class="layer l-outer">
+            <circle cx="250" cy="250" r="232" fill="none" stroke="#B8431A" stroke-width="1" opacity=".45" stroke-dasharray="2 6"/>
+            <circle cx="250" cy="250" r="222" fill="none" stroke="url(#goldH)" stroke-width="1.5" opacity=".9"
+                    class="draw" style="--len:1395"/>
+            <circle cx="250" cy="250" r="200" fill="none" stroke="url(#goldH)" stroke-width="1.5" opacity=".75"
+                    class="draw d-2" style="--len:1257"/>
+
+            <!-- 12 spoke divisions between zodiac houses (rotate with ring) -->
+            <g stroke="#B8431A" stroke-width=".8" opacity=".5">
+              <line x1="250" y1="28"  x2="250" y2="50"  class="draw d-2" style="--len:22"/>
+              <line x1="361" y1="58"  x2="349" y2="77"  class="draw d-2" style="--len:22"/>
+              <line x1="442" y1="139" x2="423" y2="151" class="draw d-2" style="--len:22"/>
+              <line x1="472" y1="250" x2="450" y2="250" class="draw d-2" style="--len:22"/>
+              <line x1="442" y1="361" x2="423" y2="349" class="draw d-2" style="--len:22"/>
+              <line x1="361" y1="442" x2="349" y2="423" class="draw d-2" style="--len:22"/>
+              <line x1="250" y1="472" x2="250" y2="450" class="draw d-2" style="--len:22"/>
+              <line x1="139" y1="442" x2="151" y2="423" class="draw d-2" style="--len:22"/>
+              <line x1="58"  y1="361" x2="77"  y2="349" class="draw d-2" style="--len:22"/>
+              <line x1="28"  y1="250" x2="50"  y2="250" class="draw d-2" style="--len:22"/>
+              <line x1="58"  y1="139" x2="77"  y2="151" class="draw d-2" style="--len:22"/>
+              <line x1="139" y1="58"  x2="151" y2="77"  class="draw d-2" style="--len:22"/>
+            </g>
+          </g>
+
+          <!-- Zodiac glyphs — STATIC layer (don't rotate, so they stay upright & readable) -->
+          <!-- Each glyph is in its own <g> with a counter-spin so they stay upright even
+               while the visual perception is that they belong to the ring -->
+          <g class="zodiac-band" style="color:#B8431A">
+            <!-- Aries — मेष -->
+            <g class="zsign zs-1">
+              <circle cx="250" cy="68" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-aries" x="238" y="56" width="24" height="24"/>
+              <text x="250" y="104" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="10" fill="#8B2F12" opacity=".8">मेष</text>
+            </g>
+            <!-- Taurus — वृषभ -->
+            <g class="zsign zs-2">
+              <circle cx="341" cy="98" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-taurus" x="329" y="86" width="24" height="24"/>
+              <text x="341" y="133" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="9" fill="#8B2F12" opacity=".8">वृषभ</text>
+            </g>
+            <!-- Gemini — मिथुन -->
+            <g class="zsign zs-3">
+              <circle cx="402" cy="159" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-gemini" x="390" y="147" width="24" height="24"/>
+              <text x="402" y="194" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="9" fill="#8B2F12" opacity=".8">मिथुन</text>
+            </g>
+            <!-- Cancer — कर्क -->
+            <g class="zsign zs-4">
+              <circle cx="432" cy="250" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-cancer" x="420" y="238" width="24" height="24"/>
+              <text x="432" y="285" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="10" fill="#8B2F12" opacity=".8">कर्क</text>
+            </g>
+            <!-- Leo — सिंह -->
+            <g class="zsign zs-5">
+              <circle cx="402" cy="341" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-leo" x="390" y="329" width="24" height="24"/>
+              <text x="402" y="376" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="10" fill="#8B2F12" opacity=".8">सिंह</text>
+            </g>
+            <!-- Virgo — कन्या -->
+            <g class="zsign zs-6">
+              <circle cx="341" cy="402" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-virgo" x="329" y="390" width="24" height="24"/>
+              <text x="341" y="437" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="9" fill="#8B2F12" opacity=".8">कन्या</text>
+            </g>
+            <!-- Libra — तुला -->
+            <g class="zsign zs-7">
+              <circle cx="250" cy="432" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-libra" x="238" y="420" width="24" height="24"/>
+              <text x="250" y="467" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="10" fill="#8B2F12" opacity=".8">तुला</text>
+            </g>
+            <!-- Scorpio — वृश्चिक -->
+            <g class="zsign zs-8">
+              <circle cx="159" cy="402" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-scorpio" x="147" y="390" width="24" height="24"/>
+              <text x="159" y="437" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="9" fill="#8B2F12" opacity=".8">वृश्चिक</text>
+            </g>
+            <!-- Sagittarius — धनु -->
+            <g class="zsign zs-9">
+              <circle cx="98"  cy="341" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-sagittarius" x="86" y="329" width="24" height="24"/>
+              <text x="98"  y="376" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="10" fill="#8B2F12" opacity=".8">धनु</text>
+            </g>
+            <!-- Capricorn — मकर -->
+            <g class="zsign zs-10">
+              <circle cx="68"  cy="250" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-capricorn" x="56" y="238" width="24" height="24"/>
+              <text x="68"  y="285" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="10" fill="#8B2F12" opacity=".8">मकर</text>
+            </g>
+            <!-- Aquarius — कुंभ -->
+            <g class="zsign zs-11">
+              <circle cx="98"  cy="159" r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-aquarius" x="86" y="147" width="24" height="24"/>
+              <text x="98"  y="194" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="9" fill="#8B2F12" opacity=".8">कुंभ</text>
+            </g>
+            <!-- Pisces — मीन -->
+            <g class="zsign zs-12">
+              <circle cx="159" cy="98"  r="20" fill="#FAF1DA" stroke="#B8431A" stroke-width="1" opacity=".85"/>
+              <use href="#zod-pisces" x="147" y="86" width="24" height="24"/>
+              <text x="159" y="133" text-anchor="middle" font-family="Tiro Devanagari Sanskrit, serif" font-size="9" fill="#8B2F12" opacity=".8">मीन</text>
+            </g>
+          </g>
+
+          <!-- Mid ring with 8-petal lotus (CCW) -->
+          <g class="layer l-mid">
+            <circle cx="250" cy="250" r="178" fill="none" stroke="#B8431A" stroke-width=".8" opacity=".5"
+                    class="draw d-3" style="--len:1120"/>
+            <g transform="translate(250 250)" fill="none" stroke="url(#goldH)" stroke-width="1.4" opacity=".9">
+              <path d="M 0,-160 C 30,-130 30,-95 0,-90 C -30,-95 -30,-130 0,-160 Z" class="draw d-4" style="--len:280"/>
+              <path d="M 113,-113 C 135,-78 109,-52 78,-78 C 52,-109 78,-135 113,-113 Z" transform="rotate(45)"  class="draw d-4" style="--len:280"/>
+              <path d="M 0,-160 C 30,-130 30,-95 0,-90 C -30,-95 -30,-130 0,-160 Z" transform="rotate(90)"  class="draw d-4" style="--len:280"/>
+              <path d="M 113,-113 C 135,-78 109,-52 78,-78 C 52,-109 78,-135 113,-113 Z" transform="rotate(135)" class="draw d-4" style="--len:280"/>
+              <path d="M 0,-160 C 30,-130 30,-95 0,-90 C -30,-95 -30,-130 0,-160 Z" transform="rotate(180)" class="draw d-4" style="--len:280"/>
+              <path d="M 113,-113 C 135,-78 109,-52 78,-78 C 52,-109 78,-135 113,-113 Z" transform="rotate(225)" class="draw d-4" style="--len:280"/>
+              <path d="M 0,-160 C 30,-130 30,-95 0,-90 C -30,-95 -30,-130 0,-160 Z" transform="rotate(270)" class="draw d-4" style="--len:280"/>
+              <path d="M 113,-113 C 135,-78 109,-52 78,-78 C 52,-109 78,-135 113,-113 Z" transform="rotate(315)" class="draw d-4" style="--len:280"/>
+            </g>
+            <circle cx="250" cy="250" r="92" fill="none" stroke="#B8431A" stroke-width="1" opacity=".55"/>
+          </g>
+
+          <!-- Inner Sri Yantra triangles (slow CW) -->
+          <g class="layer l-inner">
+            <g transform="translate(250 250)" fill="none" stroke="url(#goldH)" opacity=".95">
+              <polygon points="0,-78 68,42 -68,42"   stroke-width="1.5" class="draw d-5" style="--len:380"/>
+              <polygon points="0,78 68,-42 -68,-42"  stroke-width="1.5" class="draw d-5" style="--len:380"/>
+              <polygon points="0,-58 50,32 -50,32"   stroke-width="1.1" class="draw d-5" style="--len:280"/>
+              <polygon points="0,58 50,-32 -50,-32"  stroke-width="1.1" class="draw d-5" style="--len:280"/>
+              <polygon points="0,-38 32,22 -32,22"   stroke-width=".9"  class="draw d-5" style="--len:180"/>
+              <polygon points="0,38 32,-22 -32,-22"  stroke-width=".9"  class="draw d-5" style="--len:180"/>
+            </g>
+          </g>
+
+          <!-- Bindu (pulsing center) -->
+          <g class="layer l-bindu">
+            <circle cx="250" cy="250" r="14" fill="url(#binduG)"/>
+            <circle cx="250" cy="250" r="20" fill="none" stroke="#B8431A" stroke-width="1.2" opacity=".6"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue">scroll · दर्शन</div>
+</section>
+
+<!-- ============================================================
+     SHLOKA — Section opener
+============================================================ -->
+<section class="shloka">
+  <div class="wrap-narrow">
+    <div class="reveal-fx">
+      <div class="shloka-deva">यथा बीजं तथा फलम्</div>
+      <p class="shloka-trans">As is the seed, so is the fruit. Your chart was set the moment you drew your first breath. Read it, and you remember who you came here to be.</p>
+      <div class="shloka-source">— A Vedic axiom</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MEHENDI DIVIDER
+============================================================ -->
+<div class="mehendi-divider" aria-hidden="true">
+  <svg viewBox="0 0 320 32" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#B8431A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="0" y1="16" x2="80" y2="16" opacity=".3"/>
+      <line x1="240" y1="16" x2="320" y2="16" opacity=".3"/>
+      <!-- Left paisley -->
+      <path d="M 90 16 Q 100 6 110 16 Q 120 26 130 16" />
+      <circle cx="120" cy="16" r="2" fill="#B8431A"/>
+      <!-- Center lotus -->
+      <g transform="translate(160 16)">
+        <ellipse cx="0" cy="0" rx="8" ry="3" />
+        <ellipse cx="0" cy="0" rx="3" ry="8" />
+        <circle cx="0" cy="0" r="1.5" fill="#B8431A"/>
+      </g>
+      <!-- Right paisley (mirror) -->
+      <path d="M 190 16 Q 200 26 210 16 Q 220 6 230 16" />
+      <circle cx="200" cy="16" r="2" fill="#B8431A"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     MANUSCRIPT INTRO
+============================================================ -->
+<section class="manuscript">
+  <div class="wrap">
+    <div class="sec-head reveal-fx">
+      <span class="eyebrow">In your chart</span>
+      <h2>Three things <em>only Vedic astrology</em> can tell you.</h2>
+      <p>Generic horoscope apps stop at sun signs. Your chart goes deeper — into karmic patterns, life-period rhythms, and ancestral imprints unique to the moment you arrived.</p>
+    </div>
+    <div class="manuscript-grid">
+      <div class="ms-stat reveal-fx">
+        <div class="ms-num">९</div>
+        <div class="ms-num-en">nava graha</div>
+        <div class="ms-label">Planetary Map</div>
+        <p>Each planet's exact position the moment you were born — strength, friendship, affliction. The blueprint of your inclinations.</p>
+      </div>
+      <div class="ms-stat reveal-fx">
+        <div class="ms-num">१२०</div>
+        <div class="ms-num-en">vimshottari dasha</div>
+        <div class="ms-label">Life Periods</div>
+        <p>The 120-year cycle mapped onto your timeline. Which planet rules you now, which comes next, when life accelerates and when it tests.</p>
+      </div>
+      <div class="ms-stat reveal-fx">
+        <div class="ms-num">४</div>
+        <div class="ms-num-en">chatur dosha</div>
+        <div class="ms-label">Major Doshas</div>
+        <p>Mangal, Kaal Sarp, Pitru, Sade Sati — the four most-misunderstood patterns. We measure each, explain it, and prescribe the remedy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MEHENDI DIVIDER
+============================================================ -->
+<div class="mehendi-divider" aria-hidden="true">
+  <svg viewBox="0 0 320 32" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#B8431A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="0" y1="16" x2="80" y2="16" opacity=".3"/>
+      <line x1="240" y1="16" x2="320" y2="16" opacity=".3"/>
+      <path d="M 90 16 Q 100 6 110 16 Q 120 26 130 16" />
+      <circle cx="120" cy="16" r="2" fill="#B8431A"/>
+      <g transform="translate(160 16)">
+        <ellipse cx="0" cy="0" rx="8" ry="3" />
+        <ellipse cx="0" cy="0" rx="3" ry="8" />
+        <circle cx="0" cy="0" r="1.5" fill="#B8431A"/>
+      </g>
+      <path d="M 190 16 Q 200 26 210 16 Q 220 6 230 16" />
+      <circle cx="200" cy="16" r="2" fill="#B8431A"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     FOUR DOSHAS
+============================================================ -->
+<section class="doshas" id="doshas">
+  <div class="wrap">
+    <div class="sec-head reveal-fx">
+      <span class="eyebrow">The Four Major Doshas</span>
+      <h2>Most charts hide <em>at least one.</em></h2>
+      <p>A dosha is a planetary affliction — a pattern that shapes life until it's understood. Identify which is operating in you right now.</p>
+    </div>
+
+    <div class="dosha-grid">
+      <!-- MANGAL -->
+      <article class="dosha reveal-fx">
+        <div class="dosha-icon">
+          <svg viewBox="0 0 100 100" fill="none">
+            <defs><radialGradient id="mg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FED7A7" stop-opacity=".6"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+            <circle cx="50" cy="50" r="48" fill="url(#mg)"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#B8431A" stroke-width="1.2" opacity=".4"/>
+            <circle cx="50" cy="50" r="34" fill="none" stroke="#B8431A" stroke-width="1" opacity=".25" stroke-dasharray="2 3"/>
+            <g class="icon-mars" stroke="#B8431A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <circle cx="42" cy="58" r="11"/>
+              <line x1="50" y1="50" x2="64" y2="36"/>
+              <polyline points="55 36 64 36 64 45"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Mangal Dosh</h3>
+        <div class="dosha-deva">मंगल दोष</div>
+        <div class="dosha-meta">Affects Marriage</div>
+        <p>Mars in the 1st, 4th, 7th, 8th, or 12th house. Creates conflict in partnerships — the reason marriage gets delayed or ends in friction. We measure the strength and prescribe the precise remedy.</p>
+      </article>
+
+      <!-- KAAL SARP -->
+      <article class="dosha reveal-fx">
+        <div class="dosha-icon">
+          <svg viewBox="0 0 100 100" fill="none">
+            <defs><radialGradient id="ks" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FED7A7" stop-opacity=".6"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+            <circle cx="50" cy="50" r="48" fill="url(#ks)"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#B8431A" stroke-width="1.2" opacity=".4"/>
+            <g class="icon-snake" stroke="#B8431A" stroke-width="2.5" stroke-linecap="round" fill="none">
+              <path d="M 24 36 Q 36 26 48 36 T 72 36"/>
+              <path d="M 24 50 Q 36 40 48 50 T 72 50"/>
+              <path d="M 24 64 Q 36 54 48 64 T 72 64"/>
+              <circle cx="74" cy="36" r="2" fill="#B8431A"/>
+              <circle cx="74" cy="50" r="2" fill="#B8431A"/>
+              <circle cx="74" cy="64" r="2" fill="#B8431A"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Kaal Sarp Dosh</h3>
+        <div class="dosha-deva">काल सर्प दोष</div>
+        <div class="dosha-meta">Affects Career &amp; Money</div>
+        <p>All planets caught between Rahu and Ketu — the karmic axis. Causes chronic blocks: career stagnation, money that doesn't stick, the feeling that effort goes unrewarded.</p>
+      </article>
+
+      <!-- PITRU -->
+      <article class="dosha reveal-fx">
+        <div class="dosha-icon">
+          <svg viewBox="0 0 100 100" fill="none">
+            <defs><radialGradient id="pt" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FED7A7" stop-opacity=".6"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+            <circle cx="50" cy="50" r="48" fill="url(#pt)"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#B8431A" stroke-width="1.2" opacity=".4"/>
+            <g stroke="#B8431A" stroke-width="2.2" stroke-linecap="round" fill="none">
+              <line x1="50" y1="22" x2="50" y2="58"/>
+              <g class="icon-tree-leaves">
+                <path d="M 50 30 L 40 36"/>
+                <path d="M 50 30 L 60 36"/>
+                <path d="M 50 38 L 38 46"/>
+                <path d="M 50 38 L 62 46"/>
+                <ellipse cx="38" cy="34" rx="3" ry="2"/>
+                <ellipse cx="62" cy="34" rx="3" ry="2"/>
+              </g>
+              <path d="M 50 58 Q 38 64 32 78"/>
+              <path d="M 50 58 Q 62 64 68 78"/>
+              <path d="M 50 58 L 50 76"/>
+              <path d="M 50 70 L 42 78"/>
+              <path d="M 50 70 L 58 78"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Pitru Dosh</h3>
+        <div class="dosha-deva">पितृ दोष</div>
+        <div class="dosha-meta">Affects Family &amp; Children</div>
+        <p>Ancestral karma pressing on the present. Surfaces as recurring family conflict, conception difficulty, or the feeling that you're carrying something you didn't start.</p>
+      </article>
+
+      <!-- SADE SATI -->
+      <article class="dosha reveal-fx">
+        <div class="dosha-icon">
+          <svg viewBox="0 0 100 100" fill="none">
+            <defs><radialGradient id="ss" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FED7A7" stop-opacity=".6"/><stop offset="100%" stop-color="transparent"/></radialGradient></defs>
+            <circle cx="50" cy="50" r="48" fill="url(#ss)"/>
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#B8431A" stroke-width="1.2" opacity=".4"/>
+            <g stroke="#B8431A" stroke-width="2.4" stroke-linecap="round" fill="none">
+              <circle cx="50" cy="50" r="14"/>
+              <ellipse class="icon-saturn-rings" cx="50" cy="50" rx="26" ry="6" transform="rotate(-22 50 50)"/>
+              <ellipse class="icon-saturn-rings" cx="50" cy="50" rx="22" ry="4" transform="rotate(-22 50 50)" opacity=".6"/>
+            </g>
+          </svg>
+        </div>
+        <h3>Sade Sati</h3>
+        <div class="dosha-deva">साढ़े साती</div>
+        <div class="dosha-meta">7.5-Year Hardship Cycle</div>
+        <p>Saturn's transit over your moon — the heaviest seven-and-a-half years of testing. We pinpoint exactly where you are in the cycle, the three phases, and what gets tested next.</p>
+      </article>
+    </div>
+
+    <div class="dosha-cta-row reveal-fx">
+      <a href="#form" class="btn btn-primary">
+        Check My Chart for Doshas
+        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     REVEALS — What's blocking you (deep brick)
+============================================================ -->
+<section class="reveals">
+  <div class="wrap">
+    <div class="sec-head reveal-fx">
+      <span class="eyebrow">What's blocking you?</span>
+      <h2>Your chart <em>holds the answers.</em></h2>
+      <p>The questions you ask at 11pm have planetary explanations.</p>
+    </div>
+    <div class="reveal-rows">
+      <div class="reveal-row reveal-fx">
+        <div class="q">Why does work feel so heavy?</div>
+        <div class="glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3.5"/>
+            <line x1="12" y1="3" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="21" y2="12"/>
+            <line x1="5.6" y1="5.6" x2="7.7" y2="7.7"/><line x1="16.3" y1="16.3" x2="18.4" y2="18.4"/>
+            <line x1="5.6" y1="18.4" x2="7.7" y2="16.3"/><line x1="16.3" y1="7.7" x2="18.4" y2="5.6"/>
+          </svg>
+        </div>
+        <div class="a">Your dasha period is in transition. The current planetary lord may not align with your career sector — we identify the next favourable window and the action to take in between.</div>
+      </div>
+      <div class="reveal-row reveal-fx">
+        <div class="q">Why does abundance keep slipping?</div>
+        <div class="glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <path d="M17 6H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>
+          </svg>
+        </div>
+        <div class="a">Look at your 2nd and 11th house lords. Affliction by Rahu or Ketu often signals a Kaal Sarp pattern — money flows in but slips out. The remedy is specific.</div>
+      </div>
+      <div class="reveal-row reveal-fx">
+        <div class="q">Why is marriage taking so long?</div>
+        <div class="glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 9.6a4.6 4.6 0 0 0-6.5 0L12 11l-1.5-1.4a4.6 4.6 0 0 0-6.5 6.5L12 24l8-7.9a4.6 4.6 0 0 0 0-6.5z"/>
+          </svg>
+        </div>
+        <div class="a">Mangal placement in the 7th house creates intensity in partnerships. We measure the strength of the dosha, identify the right partner type, and time the next favourable window.</div>
+      </div>
+      <div class="reveal-row reveal-fx">
+        <div class="q">Why this anxiety I can't shake?</div>
+        <div class="glyph">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="9" cy="10" r=".7"/>
+            <circle cx="15" cy="10" r=".7"/>
+            <path d="M9 16c1 .8 2 1.2 3 1.2s2-.4 3-1.2"/>
+          </svg>
+        </div>
+        <div class="a">Often Pitru Dosh — ancestral karma carrying forward. The relief is in specific rituals. We map the source and the prescribed remedy, including which day and at which time.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FORM SECTION
+============================================================ -->
+<section class="form-section" id="form">
+  <div class="wrap">
+    <div class="form-card reveal-fx">
+      <span class="eyebrow form-eyebrow">Your Free Vedic Reading</span>
+      <h2>Let's map your <em>birth coordinates.</em></h2>
+      <p class="lede">Four details. Three minutes. A free preview, then ₹199 for the 30-page report.</p>
+
+      <!-- Live preview chips appear as user types -->
+      <div class="live-preview" id="livePreview">
+        <span class="preview-chip" id="chip-sun">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/></svg>
+          Sun · <b id="sun-sign">—</b>
+        </span>
+        <span class="preview-chip" id="chip-lp">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 9 12 15 6 21 12"/></svg>
+          Life Path · <b id="lp-num">—</b>
+        </span>
+      </div>
+
+      <form id="reveal-form" autocomplete="on" novalidate onsubmit="return submitReveal(event)">
+        <div class="b-field">
+          <label for="ef_name">Full name</label>
+          <input id="ef_name" type="text" placeholder="e.g. Ananya Sharma" autocomplete="name" required oninput="updatePreview()">
+        </div>
+        <div class="b-field-row">
+          <div class="b-field">
+            <label for="ef_dob">Date of birth</label>
+            <input id="ef_dob" type="date" required onchange="updatePreview()">
+          </div>
+          <div class="b-field">
+            <label for="ef_tob">Time of birth <span class="opt">(optional)</span></label>
+            <input id="ef_tob" type="time">
+          </div>
+        </div>
+        <div class="b-field">
+          <label for="ef_pob">Birth place</label>
+          <input id="ef_pob" type="text" placeholder="e.g. Mumbai, Maharashtra" autocomplete="off" required oninput="bSuggest(this.value)" onblur="setTimeout(bHideSuggest,150)">
+          <div id="b-suggest" class="b-suggest"></div>
+        </div>
+        <div class="b-field">
+          <label for="ef_email">Email address</label>
+          <input id="ef_email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+        <div class="b-field">
+          <label for="ef_phone">Mobile number <span class="opt">(optional · for support)</span></label>
+          <input id="ef_phone" type="tel" inputmode="tel" placeholder="+91 98XXX XXXXX" autocomplete="tel">
+        </div>
+
+        <!-- ============================================================
+             BONUS · personal-numbers analysis (optional, collapsed)
+             Adds a verdict (lucky / neutral / unfavourable) for the
+             user's everyday numbers — phone / address / vehicle.
+        ============================================================ -->
+        <details class="bonus-numbers">
+          <summary>
+            <span class="bonus-title">Want a personal numbers reading? <span class="bonus-tag">+ FREE</span></span>
+            <span class="bonus-sub">We'll analyse your phone, address &amp; vehicle for luck — adds 2 pages to your report. <b>Optional.</b></span>
+          </summary>
+          <div class="bonus-grid">
+            <div class="b-field">
+              <label for="ef_phone_alt">Alternate phone <span class="opt">(optional)</span></label>
+              <input id="ef_phone_alt" type="tel" inputmode="tel" placeholder="9810059587" autocomplete="off">
+            </div>
+            <div class="b-field">
+              <label for="ef_house">House / flat number <span class="opt">(optional)</span></label>
+              <input id="ef_house" type="text" placeholder="C-93, Sector 49" autocomplete="off">
+            </div>
+            <div class="b-field">
+              <label for="ef_vehicle">Vehicle number <span class="opt">(optional)</span></label>
+              <input id="ef_vehicle" type="text" placeholder="DL3CAB0145" autocomplete="off">
+            </div>
+            <div class="b-field">
+              <label for="ef_business">Business / GST number <span class="opt">(optional)</span></label>
+              <input id="ef_business" type="text" placeholder="Office line, GST or business mobile" autocomplete="off">
+            </div>
+          </div>
+        </details>
+
+        <button type="submit" class="btn btn-primary form-submit">
+          Preview My Chart &mdash; Free
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+        <div class="form-trust">
+          <div class="item"><b>1</b>See preview</div>
+          <div class="item"><b>2</b>Pay ₹199</div>
+          <div class="item"><b>3</b>Download PDF</div>
+        </div>
+
+        <div class="form-pay">
+          <p class="trust-header">Secure Checkout With</p>
+          <div class="trust-row" role="list">
+
+            <!-- VISA — blue italic wordmark -->
+            <span class="tb" role="listitem" aria-label="Visa accepted">
+              <svg viewBox="0 0 64 24" width="60" height="22" xmlns="http://www.w3.org/2000/svg">
+                <text x="32" y="19" text-anchor="middle"
+                      font-family="Helvetica, Arial, sans-serif"
+                      font-weight="900" font-style="italic"
+                      font-size="20" fill="#1A1F71" letter-spacing="2.2">VISA</text>
+              </svg>
+            </span>
+
+            <!-- MASTERCARD — overlapping circles + wordmark -->
+            <span class="tb" role="listitem" aria-label="Mastercard accepted">
+              <svg viewBox="0 0 64 40" width="56" height="36" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="26" cy="16" r="11" fill="#EB001B"/>
+                <circle cx="38" cy="16" r="11" fill="#F79E1B"/>
+                <path d="M 32 6.78 A 11 11 0 0 1 32 25.22 A 11 11 0 0 1 32 6.78 Z" fill="#FF5F00"/>
+                <text x="32" y="36" text-anchor="middle"
+                      font-family="Helvetica, Arial, sans-serif"
+                      font-weight="600" font-size="6.5"
+                      fill="#231F20" letter-spacing="-.1">mastercard</text>
+              </svg>
+            </span>
+
+            <!-- UPI — National Payments Corp of India (alternating brand colors) -->
+            <span class="tb" role="listitem" aria-label="UPI accepted">
+              <svg viewBox="0 0 64 30" width="56" height="26" xmlns="http://www.w3.org/2000/svg">
+                <text x="32" y="22" text-anchor="middle"
+                      font-family="Helvetica, Arial, sans-serif"
+                      font-weight="900" font-size="20" letter-spacing="1.4">
+                  <tspan fill="#097939">U</tspan><tspan fill="#ED752E">P</tspan><tspan fill="#097939">I</tspan>
+                </text>
+                <path d="M 18 27 L 46 27" stroke="#ED752E" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+
+            <!-- RUPAY — Indian native card network -->
+            <span class="tb" role="listitem" aria-label="RuPay accepted">
+              <svg viewBox="0 0 64 24" width="60" height="22" xmlns="http://www.w3.org/2000/svg">
+                <text x="32" y="18" text-anchor="middle"
+                      font-family="Helvetica, Arial, sans-serif"
+                      font-weight="900" font-size="14" letter-spacing=".3">
+                  <tspan fill="#097939">Ru</tspan><tspan fill="#ED752E">Pay»</tspan>
+                </text>
+              </svg>
+            </span>
+
+            <!-- SECURE SSL — green shield with checkmark + clean text below -->
+            <span class="tb" role="listitem" aria-label="256-bit SSL secure">
+              <svg viewBox="0 0 64 44" width="56" height="40" xmlns="http://www.w3.org/2000/svg">
+                <g transform="translate(22 1)">
+                  <path d="M 10 0 L 20 3 L 20 13 Q 20 22 10 27 Q 0 22 0 13 L 0 3 Z"
+                        fill="#22A559" stroke="#1B8A48" stroke-width=".7"/>
+                  <path d="M 4.5 13 L 8.5 17 L 15.5 8.5"
+                        stroke="#fff" stroke-width="2.4" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <text x="32" y="38" text-anchor="middle"
+                      font-family="Helvetica, Arial, sans-serif"
+                      font-weight="800" font-size="6.5"
+                      fill="#1B8A48" letter-spacing=".4">SECURE SSL</text>
+              </svg>
+            </span>
+
+          </div>
+          <p class="trust-by">
+            Powered by <span class="razor-tag">Razorpay</span> · 256-bit encrypted
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     MEHENDI DIVIDER
+============================================================ -->
+<div class="mehendi-divider" aria-hidden="true">
+  <svg viewBox="0 0 320 32" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#B8431A" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="0" y1="16" x2="80" y2="16" opacity=".3"/>
+      <line x1="240" y1="16" x2="320" y2="16" opacity=".3"/>
+      <path d="M 90 16 Q 100 6 110 16 Q 120 26 130 16" />
+      <circle cx="120" cy="16" r="2" fill="#B8431A"/>
+      <g transform="translate(160 16)">
+        <ellipse cx="0" cy="0" rx="8" ry="3" />
+        <ellipse cx="0" cy="0" rx="3" ry="8" />
+        <circle cx="0" cy="0" r="1.5" fill="#B8431A"/>
+      </g>
+      <path d="M 190 16 Q 200 26 210 16 Q 220 6 230 16" />
+      <circle cx="200" cy="16" r="2" fill="#B8431A"/>
+    </g>
+  </svg>
+</div>
+
+<!-- ============================================================
+     THE EXCHANGE — pricing reframed
+============================================================ -->
+<section class="exchange" id="exchange">
+  <div class="wrap">
+    <div class="sec-head reveal-fx">
+      <span class="eyebrow">The Exchange</span>
+      <h2>Why pay <em>₹2,000+</em> for fifteen minutes?</h2>
+      <p>You leave a phone consultation with no notes, no record, and the same questions a week later. We put it on paper.</p>
+    </div>
+
+    <div class="exchange-card reveal-fx">
+      <div class="exchange-shloka">
+        <div class="deva-line">यथा बीजं तथा फलम्</div>
+        <div class="trans">An exchange of equal weight. Your honesty for our craft. Your ₹199 for a chart you keep forever.</div>
+      </div>
+
+      <div class="exchange-anchors">
+        <div class="exchange-anchor">
+          <div class="label">Astrologer call</div>
+          <div class="val">₹2,000–5,000</div>
+        </div>
+        <div class="exchange-anchor">
+          <div class="label">Horoscope app subscription</div>
+          <div class="val">₹499/year</div>
+        </div>
+      </div>
+
+      <div class="exchange-main">
+        <div class="label">You pay just</div>
+        <div class="exchange-price">₹१९९</div>
+        <div class="exchange-tag"><em>once.</em> Yours forever.</div>
+      </div>
+
+      <ul class="exchange-incl">
+        <li>30-page personalised PDF report</li>
+        <li>All 4 doshas analysed in depth</li>
+        <li>Vimshottari dasha timeline (120 yrs)</li>
+        <li>Career, money, marriage, health</li>
+        <li>Specific remedies + auspicious timings</li>
+        <li>Sample available before you pay</li>
+        <li>7-day no-questions refund</li>
+        <li>Read on any device, forever</li>
+      </ul>
+
+      <div class="exchange-cta">
+        <a href="#form" class="btn btn-primary">
+          Begin My Reading &mdash; ₹199
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </a>
+        <div class="sub">Razorpay secured · UPI / Card / Net Banking</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section class="testimonials">
+  <div class="wrap">
+    <div class="sec-head reveal-fx">
+      <span class="eyebrow">What people say</span>
+      <h2>Real <em>experiences.</em></h2>
+    </div>
+    <div class="testimonial-grid">
+      <article class="testimonial reveal-fx">
+        <div class="lotus-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <p class="quote">I always felt something was blocking my career. The Kaal Sarp analysis explained everything &mdash; and the dasha timeline showed me exactly when things would shift.</p>
+        <div class="author">
+          <span class="name">Priya S.</span>
+          <span class="place">Bangalore · Marketing Lead</span>
+        </div>
+      </article>
+
+      <article class="testimonial reveal-fx">
+        <div class="lotus-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <p class="quote">My Mangal Dosh score was 50% and the report explained why my relationships always felt intense. Finally I understand &mdash; and I can work with it.</p>
+        <div class="author">
+          <span class="name">Rohit M.</span>
+          <span class="place">Mumbai · Financial Analyst</span>
+        </div>
+      </article>
+
+      <article class="testimonial reveal-fx">
+        <div class="lotus-stars" aria-label="5 stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+        </div>
+        <p class="quote">I was skeptical. But the planetary positions were spot-on. The Pitru Dosh section about ancestral karma was something I had felt my whole life.</p>
+        <div class="author">
+          <span class="name">Anjali K.</span>
+          <span class="place">Delhi · Doctor</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PROMISE / NOTE
+============================================================ -->
+<section class="promise">
+  <div class="wrap">
+    <div class="promise-card reveal-fx">
+      <span class="promise-label">A note from us</span>
+      <p class="promise-quote">
+        We built AstroCalling because we'd watched too many people pay ₹2,000 for a fifteen-minute phone call that left them with no notes, no record, and the same questions a week later.
+      </p>
+      <p class="dropcap">A Vedic chart is dense. The four major doshas, the dashas, the planetary aspects — they don't reveal themselves in a chat. They reveal themselves slowly, when you can re-read the same paragraph at 11pm and finally see the pattern that's been there your whole life.</p>
+      <p>So we put it on paper. Thirty pages. Plain language. Your chart, decoded once and yours forever — for ₹199. If it doesn't speak to you within seven days, we refund. No questions, no follow-up.</p>
+
+      <div class="promise-sig">
+        <div class="monogram">
+          <svg viewBox="0 0 100 100">
+            <g class="ring">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#B8431A" stroke-width="1.4"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#B8431A" stroke-width=".7" stroke-dasharray="2 4"/>
+              <!-- decorative dots around ring -->
+              <g fill="#B8431A">
+                <circle cx="50" cy="6" r="1.4"/>
+                <circle cx="50" cy="94" r="1.4"/>
+                <circle cx="6" cy="50" r="1.4"/>
+                <circle cx="94" cy="50" r="1.4"/>
+              </g>
+            </g>
+            <circle cx="50" cy="50" r="34" fill="#B8431A"/>
+            <!-- Devanagari "अ" calligraphy stylized -->
+            <text x="50" y="64" text-anchor="middle" font-family="Tiro Devanagari Sanskrit" font-style="italic" font-weight="700" font-size="34" fill="#FAF1DA">अ</text>
+          </svg>
+        </div>
+        <div class="promise-sig-text">
+          <div class="name">— The AstroCalling team</div>
+          <div class="role">Built with Vedic rigour · written in plain English</div>
+        </div>
+      </div>
+
+      <div class="promise-shubham">
+        <div class="deva-line">शुभम् भवतु</div>
+        <div class="trans-line">May it be auspicious</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FAQ
+============================================================ -->
+<section class="faq-section" id="faq">
+  <div class="wrap-narrow">
+    <div class="sec-head reveal-fx">
+      <span class="eyebrow">Questions</span>
+      <h2>Everything you'd ask <em>before paying.</em></h2>
+    </div>
+    <div class="faq reveal-fx">
+      <details>
+        <summary>What's actually inside the ₹199 report?</summary>
+        <p>30 pages, 18 chapters, organised into five parts: who you are (numerology + zodiac), the five life domains (career, money, love, health, family), the timing map (next 90 days, sacred calendar, life timeline), the toolkit (chakras, gemstones, mantras), and a personal closing letter. Every chapter pulls from your specific birth chart.</p>
+      </details>
+      <details>
+        <summary>Is this a subscription? Will I be charged again?</summary>
+        <p>Never. ₹199 is one-time. No auto-renewal. No "trial-ending" email in 7 days. Razorpay charges once and that's it. Your report is yours forever.</p>
+      </details>
+      <details>
+        <summary>How is this different from a horoscope app?</summary>
+        <p>Horoscope apps generate generic content based only on your sun sign. We compute your specific birth chart — every planet's house and degree — and read the doshas, dashas, and yogas unique to your chart. There are no two reports the same.</p>
+      </details>
+      <details>
+        <summary>What's your refund policy?</summary>
+        <p>If the report doesn't speak to you within 7 days, email refunds@tryastrocalling.com from the email you used. We refund the full ₹199 — no questions, no follow-up, no retention attempts.</p>
+      </details>
+      <details>
+        <summary>Will my birth details be shared or sold?</summary>
+        <p>Never. Your data is encrypted at rest and used only to generate your report. Shared with the minimum service providers required to operate (Razorpay for payment, our hosting). We don't run advertising on you.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FINAL CTA — evening sky
+============================================================ -->
+<section class="final-cta">
+  <svg class="final-stars" viewBox="0 0 1400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g>
+      <circle cx="120" cy="100" r="1.5"/><circle cx="320" cy="180" r="1"/>
+      <circle cx="540" cy="80" r="1.8"/><circle cx="780" cy="160" r="1.2"/>
+      <circle cx="1020" cy="120" r="1"/><circle cx="1280" cy="200" r="1.5"/>
+      <circle cx="200" cy="380" r="1.2"/><circle cx="640" cy="460" r="1.5"/>
+      <circle cx="980" cy="380" r="1"/><circle cx="1240" cy="500" r="1.3"/>
+      <circle cx="80" cy="620" r="1.5"/><circle cx="380" cy="720" r="1.2"/>
+      <circle cx="780" cy="660" r="1"/><circle cx="1120" cy="640" r="1.4"/>
+    </g>
+  </svg>
+  <div class="wrap final-cta-inner">
+    <div class="reveal-fx">
+      <span class="eyebrow">Begin</span>
+      <div class="deva-line">तत्त्वम् असि</div>
+      <h2>You are <em>that.</em><br>You just need to read it.</h2>
+      <p>Thirty pages. Three minutes to start. Yours forever.</p>
+      <a href="#form" class="btn btn-primary">
+        Preview My Chart &mdash; Free
+        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <div class="micro">3 min · ₹199 · 7-day refund</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer class="b-foot">
+  <div class="wrap">
+    <div class="foot-mantra">
+      <div class="deva-line">सर्वे भवन्तु सुखिनः · सर्वे सन्तु निरामयाः</div>
+      <div class="trans-line">May all beings be happy. May all beings be free from illness.</div>
+    </div>
+
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="/" class="brand" aria-label="AstroCalling">
+          <svg class="ac-logo" viewBox="0 0 400 400" width="32" height="32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g stroke="#FED7A7" stroke-width="34" stroke-linecap="butt" fill="none">
+              <line x1="110" y1="335" x2="200" y2="70"/>
+              <line x1="200" y1="70" x2="290" y2="335"/>
+            </g>
+            <path d="M 72 282 Q 200 210 328 282" stroke="#FED7A7" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <path d="M 200 168 L 210 196 L 236 200 L 210 204 L 200 232 L 190 204 L 164 200 L 190 196 Z" fill="#FED7A7"/>
+            <path d="M 290 48 L 297 70 L 318 77 L 297 84 L 290 106 L 283 84 L 262 77 L 283 70 Z" fill="#FED7A7" opacity=".7"/>
+          </svg>
+          <span class="brand-text">Astro<b>Calling</b></span>
+          <span class="brand-deva">अष्ट्रोकॉलिंग</span>
+        </a>
+        <p>A 30-page personalised Vedic reading delivered as a PDF you keep forever. Built for the seekers who want answers in plain language, not a 15-minute phone call.</p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <ul>
+          <li><a href="#doshas">Four Doshas</a></li>
+          <li><a href="#exchange">The Exchange</a></li>
+          <li><a href="AstroCalling-Sample-Blueprint.pdf" target="_blank" rel="noopener">Sample Report</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="/refund.html">Refund Policy</a></li>
+          <li><a href="mailto:support@tryastrocalling.com">Support</a></li>
+          <li><a href="/refer-and-earn.php" rel="nofollow">For partners</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> AstroCalling · Built with Vedic rigour</span>
+      <span>tryastrocalling.com</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     OVERLAYS
+============================================================ -->
+<div class="b-overlay" id="loadingOverlay">
+  <div class="overlay-card">
+    <div class="yantra-spinner">
+      <svg viewBox="0 0 100 100">
+        <g class="l-outer">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#B8431A" stroke-width="1.4" stroke-dasharray="3 6"/>
+        </g>
+        <g class="l-mid">
+          <circle cx="50" cy="50" r="34" fill="none" stroke="#B8431A" stroke-width="1.2"/>
+          <circle cx="50" cy="50" r="28" fill="none" stroke="#B8431A" stroke-width=".8" stroke-dasharray="2 3"/>
+        </g>
+        <g class="l-inner">
+          <polygon points="50,28 66,58 34,58" fill="none" stroke="#B8431A" stroke-width="1.6"/>
+          <polygon points="50,72 66,42 34,42" fill="none" stroke="#B8431A" stroke-width="1.6"/>
+        </g>
+        <g class="l-bindu">
+          <circle cx="50" cy="50" r="6" fill="#DC591F"/>
+          <circle cx="50" cy="50" r="10" fill="none" stroke="#B8431A" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+    <h3 id="loadingTitle">Reading your chart…</h3>
+    <p id="loadingDesc">Computing planets, doshas, and your dasha timeline.</p>
+  </div>
+</div>
+
+<div class="b-overlay" id="resultOverlay">
+  <div class="overlay-card" id="resultCard"></div>
+</div>
+
+<!-- ============================================================
+     PREVIEW OVERLAY — shown after form submit, before payment
+     The button label "Preview My Chart — Free" promises a free
+     glimpse of the chart; this is that glimpse.
+============================================================ -->
+<div class="b-overlay preview-overlay" id="previewOverlay">
+  <div class="preview-card">
+    <button class="preview-close" type="button" onclick="closePreview()" aria-label="Edit my details">&times;</button>
+
+    <div class="preview-eyebrow">Your Chart Preview · Free</div>
+    <h2 class="preview-headline">
+      <span id="previewName">Your</span> Vedic chart, <em>at a glance.</em>
+    </h2>
+    <p class="preview-meta" id="previewMeta">—</p>
+
+    <div class="preview-chips" id="previewChips"></div>
+
+    <div class="preview-summary">
+      <p class="preview-summary-text">
+        <span id="previewFirstName">Friend</span>, your chart shows
+        <b id="previewArchetype">a clear pattern</b>.
+        We've identified <b id="previewDoshaCount">at least one</b> active dosha
+        and a dasha period that's <b id="previewDashaState">currently shaping</b> your path.
+      </p>
+    </div>
+
+    <div class="preview-locked-grid">
+      <div class="locked-tile">
+        <div class="lock-icon">🔒</div>
+        <div class="locked-label">Your 4 Doshas</div>
+        <div class="locked-blur">Mangal · Kaal Sarp · Pitru · Sade Sati — measured & explained</div>
+      </div>
+      <div class="locked-tile">
+        <div class="lock-icon">🔒</div>
+        <div class="locked-label">Your Dasha Timeline</div>
+        <div class="locked-blur">Which planet rules you now, when life accelerates, when it tests</div>
+      </div>
+      <div class="locked-tile">
+        <div class="lock-icon">🔒</div>
+        <div class="locked-label">Your 5 Life Domains</div>
+        <div class="locked-blur">Career · Money · Love · Health · Family — read in plain language</div>
+      </div>
+      <div class="locked-tile">
+        <div class="lock-icon">🔒</div>
+        <div class="locked-label">Personal Letter</div>
+        <div class="locked-blur">A closing chapter written for you, by your chart</div>
+      </div>
+    </div>
+
+    <div class="preview-cta-row">
+      <button type="button" class="btn btn-primary preview-unlock" onclick="unlockFromPreview()">
+        Unlock My Full Report — ₹199
+        <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+
+    <div class="preview-foot">
+      <a href="#" onclick="closePreview(); return false;" class="preview-edit-link">← Edit my details</a>
+      <span class="preview-foot-sep">·</span>
+      <span class="preview-foot-trust">7-day refund · Secure UPI / Card</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+(function(){
+  var state = { name:'', dob:'', tob:'', pob:'', email:'', phone:'', phone_alt:'', house_check:'', vehicle_check:'', business_check:'', priceInPaise: 19900, refCode: '' };
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* Affiliate ref capture */
+  (function(){
+    var p = new URLSearchParams(location.search);
+    var r = p.get('ref');
+    if (r){
+      r = r.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,32);
+      if (r){
+        var exp = new Date(Date.now() + 30*24*3600*1000).toUTCString();
+        document.cookie = 'ac_ref='+r+'; expires='+exp+'; path=/; SameSite=Lax';
+        try { localStorage.setItem('ac_ref', r); } catch(e){}
+        if (!sessionStorage.getItem('ac_ref_tracked_'+r)){
+          fetch('/api/affiliate-track.php', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ref_code:r, source_url:location.href}) }).catch(function(){});
+          sessionStorage.setItem('ac_ref_tracked_'+r, '1');
+        }
+      }
+    }
+  })();
+  function getRefCode(){
+    var m = document.cookie.match(/(?:^|; )ac_ref=([^;]+)/);
+    if (m) return decodeURIComponent(m[1]);
+    try { return localStorage.getItem('ac_ref') || ''; } catch(e){ return ''; }
+  }
+  state.refCode = getRefCode();
+
+  /* Year */
+  $('year').textContent = new Date().getFullYear();
+
+  /* Reveal-on-scroll */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }});
+  }, { threshold:.12, rootMargin:'0px 0px -60px 0px' }) : null;
+  document.querySelectorAll('.reveal-fx').forEach(function(el){
+    if (io) io.observe(el); else el.classList.add('in');
+  });
+
+  /* Smooth scroll */
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      var t = id ? document.getElementById(id) : null;
+      if (t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth', block:'start'}); }
+    });
+  });
+
+  /* Cursor-following gleam on hero yantra */
+  var stage = $('yantraStage');
+  if (stage){
+    stage.addEventListener('mousemove', function(e){
+      var r = stage.getBoundingClientRect();
+      var x = ((e.clientX - r.left) / r.width) * 100;
+      var y = ((e.clientY - r.top) / r.height) * 100;
+      stage.style.setProperty('--mx', x + '%');
+      stage.style.setProperty('--my', y + '%');
+    });
+  }
+
+  /* Live preview chips — sun sign + Life Path number */
+  var ZODIAC_RANGES = [
+    {sign:'Aries',     start:[3,21],  end:[4,19]},
+    {sign:'Taurus',    start:[4,20],  end:[5,20]},
+    {sign:'Gemini',    start:[5,21],  end:[6,20]},
+    {sign:'Cancer',    start:[6,21],  end:[7,22]},
+    {sign:'Leo',       start:[7,23],  end:[8,22]},
+    {sign:'Virgo',     start:[8,23],  end:[9,22]},
+    {sign:'Libra',     start:[9,23],  end:[10,22]},
+    {sign:'Scorpio',   start:[10,23], end:[11,21]},
+    {sign:'Sagittarius',start:[11,22],end:[12,21]},
+    {sign:'Capricorn', start:[12,22], end:[1,19]},
+    {sign:'Aquarius',  start:[1,20],  end:[2,18]},
+    {sign:'Pisces',    start:[2,19],  end:[3,20]}
+  ];
+  function sunFromDate(dobStr){
+    if (!dobStr) return null;
+    var d = new Date(dobStr); if (isNaN(d)) return null;
+    var m = d.getMonth() + 1, day = d.getDate();
+    for (var i=0; i<ZODIAC_RANGES.length; i++){
+      var z = ZODIAC_RANGES[i];
+      if ((m === z.start[0] && day >= z.start[1]) || (m === z.end[0] && day <= z.end[1])) return z.sign;
+    }
+    return null;
+  }
+  function lifePathFromDate(dobStr){
+    if (!dobStr) return null;
+    var digits = dobStr.replace(/[^0-9]/g, '');
+    var sum = digits.split('').reduce(function(a,c){ return a + parseInt(c,10); }, 0);
+    while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33){
+      sum = String(sum).split('').reduce(function(a,c){ return a + parseInt(c,10); }, 0);
+    }
+    return sum;
+  }
+  window.updatePreview = function(){
+    var dob = $('ef_dob').value;
+    var sun = sunFromDate(dob);
+    var lp  = lifePathFromDate(dob);
+    var sunChip = $('chip-sun'), lpChip = $('chip-lp');
+    if (sun){ $('sun-sign').textContent = sun; sunChip.classList.add('show'); }
+    else    { sunChip.classList.remove('show'); }
+    if (lp){  $('lp-num').textContent = lp; lpChip.classList.add('show'); }
+    else    { lpChip.classList.remove('show'); }
+  };
+
+  /* Place autocomplete */
+  var CITIES = ['Mumbai, Maharashtra','Delhi','New Delhi','Bangalore, Karnataka','Bengaluru, Karnataka','Hyderabad, Telangana','Chennai, Tamil Nadu','Kolkata, West Bengal','Pune, Maharashtra','Ahmedabad, Gujarat','Surat, Gujarat','Jaipur, Rajasthan','Lucknow, Uttar Pradesh','Kanpur, Uttar Pradesh','Nagpur, Maharashtra','Indore, Madhya Pradesh','Bhopal, Madhya Pradesh','Patna, Bihar','Vadodara, Gujarat','Ghaziabad, Uttar Pradesh','Ludhiana, Punjab','Agra, Uttar Pradesh','Nashik, Maharashtra','Faridabad, Haryana','Meerut, Uttar Pradesh','Rajkot, Gujarat','Varanasi, Uttar Pradesh','Srinagar, Jammu and Kashmir','Aurangabad, Maharashtra','Dhanbad, Jharkhand','Amritsar, Punjab','Allahabad, Uttar Pradesh','Ranchi, Jharkhand','Howrah, West Bengal','Jabalpur, Madhya Pradesh','Gwalior, Madhya Pradesh','Coimbatore, Tamil Nadu','Vijayawada, Andhra Pradesh','Jodhpur, Rajasthan','Madurai, Tamil Nadu','Raipur, Chhattisgarh','Kota, Rajasthan','Chandigarh','Guwahati, Assam','Mysore, Karnataka','Thiruvananthapuram, Kerala','Bhubaneswar, Odisha','Salem, Tamil Nadu','Warangal, Telangana','Goa','Gurgaon, Haryana','Noida, Uttar Pradesh'];
+  window.bSuggest = function(v){
+    var box = $('b-suggest'); var q = (v||'').trim().toLowerCase();
+    if (q.length < 2){ box.classList.remove('show'); return; }
+    var matches = CITIES.filter(function(c){ return c.toLowerCase().indexOf(q) !== -1; }).slice(0,7);
+    if (!matches.length){ box.classList.remove('show'); return; }
+    box.innerHTML = matches.map(function(c){ return '<div onmousedown="bPick(\''+c.replace(/'/g,"\\'")+'\')">'+c+'</div>'; }).join('');
+    box.classList.add('show');
+  };
+  window.bPick = function(c){ $('ef_pob').value = c; bHideSuggest(); };
+  window.bHideSuggest = function(){ $('b-suggest').classList.remove('show'); };
+
+  /* Lead capture */
+  function trackLead(){
+    try {
+      fetch('/api/track-lead.php', { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body: JSON.stringify({ name: state.name, email: state.email, phone: state.phone, dob: state.dob, tob: state.tob, pob: state.pob, ref_code: state.refCode, source_url: location.href }) }).catch(function(){});
+    } catch(e){}
+  }
+
+  /* Form submit → Razorpay */
+  window.submitReveal = async function(e){
+    if (e && e.preventDefault) e.preventDefault();
+    var name=$('ef_name').value.trim(), dob=$('ef_dob').value, tob=$('ef_tob').value||'', pob=$('ef_pob').value.trim(), email=$('ef_email').value.trim(), phone=$('ef_phone').value.trim();
+    var phoneAlt = ($('ef_phone_alt') ? $('ef_phone_alt').value.trim() : '');
+    var houseChk = ($('ef_house')     ? $('ef_house').value.trim()     : '');
+    var vehChk   = ($('ef_vehicle')   ? $('ef_vehicle').value.trim()   : '');
+    var bizChk   = ($('ef_business')  ? $('ef_business').value.trim()  : '');
+    if (name.length < 2)               { alert('Please enter your full name.');     return false; }
+    if (!dob)                          { alert('Please enter your date of birth.'); return false; }
+    if (!pob)                          { alert('Please enter your place of birth.');return false; }
+    if (!/^\S+@\S+\.\S+$/.test(email)) { alert('Please enter a valid email.');       return false; }
+    state.name=name; state.dob=dob; state.tob=tob; state.pob=pob; state.email=email; state.phone=phone;
+    state.phone_alt=phoneAlt; state.house_check=houseChk; state.vehicle_check=vehChk; state.business_check=bizChk;
+
+    try { if (window.fbq) fbq('track','Lead', { content_name:'Life Calling Report', value: state.priceInPaise/100, currency:'INR' }); } catch(e){}
+    trackLead();
+
+    $('loadingOverlay').classList.add('show');
+    /* 5-stage cinematic loading */
+    var stages = [
+      { t:'Reading your chart…',           d:'Computing the sky overhead the moment you arrived.' },
+      { t:'Locating your nakshatras…',     d:'Mapping your moon\'s lunar mansion.' },
+      { t:'Calculating your dasha…',       d:'Identifying which planet rules you now.' },
+      { t:'Measuring your doshas…',        d:'Mangal · Kaal Sarp · Pitru · Sade Sati.' },
+      { t:'Composing your reading…',       d:'Translating your chart into plain language.' }
+    ];
+    var i = 0;
+    $('loadingTitle').textContent = stages[0].t;
+    $('loadingDesc').textContent  = stages[0].d;
+    var iv = setInterval(function(){ i++; if (i>=stages.length){ clearInterval(iv); return; } $('loadingTitle').textContent=stages[i].t; $('loadingDesc').textContent=stages[i].d; }, 950);
+
+    setTimeout(function(){ clearInterval(iv); showPreviewScreen(); }, 4500);
+    return false;
+  };
+
+  /* Preview screen — shown after the loading sequence, BEFORE Razorpay.
+     The CTA button label "Preview My Chart — Free" promises a free chart
+     glimpse; this is that glimpse. Unlock button proceeds to payment. */
+  function showPreviewScreen(){
+    $('loadingOverlay').classList.remove('show');
+
+    var firstName = (state.name.split(' ')[0] || 'Friend');
+    var sun = sunFromDate(state.dob);
+    var lp  = lifePathFromDate(state.dob);
+
+    /* Element + ruler lookup for the chips */
+    var ELEMENTS = { Aries:'Fire', Leo:'Fire', Sagittarius:'Fire',
+                     Taurus:'Earth', Virgo:'Earth', Capricorn:'Earth',
+                     Gemini:'Air', Libra:'Air', Aquarius:'Air',
+                     Cancer:'Water', Scorpio:'Water', Pisces:'Water' };
+    var RULERS   = { Aries:'Mars', Taurus:'Venus', Gemini:'Mercury', Cancer:'Moon',
+                     Leo:'Sun', Virgo:'Mercury', Libra:'Venus', Scorpio:'Mars',
+                     Sagittarius:'Jupiter', Capricorn:'Saturn', Aquarius:'Saturn', Pisces:'Jupiter' };
+
+    /* Personalised summary words derived deterministically from chart */
+    var ARCHETYPES = ['the seeker','the builder','the messenger','the protector',
+                      'the leader','the analyst','the diplomat','the transformer',
+                      'the philosopher','the architect','the visionary','the dreamer'];
+    var DASHA_STATES = ['ending', 'opening up', 'currently shaping', 'preparing to shift'];
+
+    var lpIndex = (typeof lp === 'number' ? Math.max(1, Math.min(lp, 12)) : 1) - 1;
+    var dashaIdx = (state.dob ? (parseInt(state.dob.replace(/[^0-9]/g,'').slice(-1), 10) || 0) : 0) % DASHA_STATES.length;
+    var doshaCount = ['at least one', 'two', 'three'][((lp || 1) + (state.dob ? state.dob.length : 0)) % 3];
+
+    /* Fill the screen */
+    $('previewName').textContent = firstName + '’s';
+    $('previewFirstName').textContent = firstName;
+    $('previewArchetype').textContent = ARCHETYPES[lpIndex];
+    $('previewDoshaCount').textContent = doshaCount;
+    $('previewDashaState').textContent = DASHA_STATES[dashaIdx];
+
+    var dobStr = ''; try { dobStr = new Date(state.dob).toDateString(); } catch(e){ dobStr = state.dob; }
+    var metaParts = [dobStr, state.pob];
+    if (state.tob) metaParts.push(state.tob);
+    $('previewMeta').textContent = metaParts.filter(Boolean).join(' · ');
+
+    /* Build chips */
+    var chips = '';
+    if (sun)  chips += '<span class="chip">Sun Sign <b>' + sun + '</b></span>';
+    if (lp)   chips += '<span class="chip">Life Path <b>' + lp + '</b></span>';
+    if (sun && ELEMENTS[sun]) chips += '<span class="chip">Element <b>' + ELEMENTS[sun] + '</b></span>';
+    if (sun && RULERS[sun])   chips += '<span class="chip">Ruler <b>' + RULERS[sun] + '</b></span>';
+    $('previewChips').innerHTML = chips;
+
+    /* Show overlay */
+    $('previewOverlay').classList.add('show');
+    document.body.style.overflow = 'hidden';
+
+    try { if (window.fbq) fbq('track','ViewContent', { content_name:'Chart Preview', value: state.priceInPaise/100, currency:'INR' }); } catch(e){}
+  }
+
+  window.unlockFromPreview = function(){
+    $('previewOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+    openPayment();
+  };
+
+  window.closePreview = function(){
+    $('previewOverlay').classList.remove('show');
+    document.body.style.overflow = '';
+    /* Scroll back to the form so they can edit details */
+    var formEl = document.getElementById('form') || document.querySelector('.form-card') || document.getElementById('ef_name');
+    if (formEl){
+      try { formEl.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){ formEl.scrollIntoView(); }
+    }
+    var nameField = $('ef_name'); if (nameField){ setTimeout(function(){ nameField.focus(); }, 600); }
+  };
+
+  async function openPayment(){
+    var amount = state.priceInPaise;
+    var metaEventId = generateUUID();
+    var order;
+    try {
+      var res = await fetch('/api/create-order', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ amount: amount, currency:'INR', receipt: 'ac_'+Date.now(), notes: { product:'Life Calling Report', customer: state.name, email: state.email, variant:'B' } }) });
+      if (!res.ok) throw new Error('Order failed: '+res.status);
+      order = await res.json();
+    } catch(err){
+      $('loadingOverlay').classList.remove('show');
+      showResult({ ok:false, error:'Could not initiate payment. Please refresh and try again.' });
+      return;
+    }
+    try { if (window.fbq) fbq('track','InitiateCheckout',{value: amount/100, currency:'INR', eventID: metaEventId}); } catch(e){}
+
+    var rz = new Razorpay({
+      key: order.key_id, amount: order.amount, currency: order.currency, order_id: order.order_id,
+      name: 'AstroCalling', description: 'Life Calling Report (30 pages)', image: '/favicon.svg',
+      prefill: { name: state.name, email: state.email, contact: state.phone || '' },
+      theme: { color: '#B8431A' }, notes: { variant:'B' },
+      handler: async function(response){
+        $('loadingOverlay').classList.add('show');
+        $('loadingTitle').textContent = 'Verifying payment…';
+        $('loadingDesc').textContent  = 'Generating your personalised report.';
+        try {
+          var verifyRes = await fetch('/api/verify-payment.php', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({
+            razorpay_order_id: response.razorpay_order_id,
+            razorpay_payment_id: response.razorpay_payment_id,
+            razorpay_signature: response.razorpay_signature,
+            user: {
+              name: state.name, email: state.email, phone: state.phone,
+              dob: state.dob, tob: state.tob, pob: state.pob,
+              phone_check:    state.phone || '',
+              phone_alt:      state.phone_alt || '',
+              house_check:    state.house_check || '',
+              vehicle_check:  state.vehicle_check || '',
+              business_check: state.business_check || ''
+            },
+            ref_code: state.refCode || '',
+            meta_event_id: metaEventId,
+            source_url: location.href
+          }) });
+          var data = await verifyRes.json();
+          $('loadingOverlay').classList.remove('show');
+          if (data && data.verified){
+            try { if (window.fbq) fbq('track','Purchase',{value: amount/100, currency:'INR', eventID: metaEventId}); } catch(e){}
+            showResult({ ok:true, downloadUrl: data.download_url, orderId: response.razorpay_order_id });
+          } else {
+            showResult({ ok:false, error: (data && data.message) || 'Payment captured but report generation failed. Email support@tryastrocalling.com.' });
+          }
+        } catch(err){
+          $('loadingOverlay').classList.remove('show');
+          showResult({ ok:false, error:'Verification failed. Email support@tryastrocalling.com with your payment ID.' });
+        }
+      },
+      modal: { ondismiss: function(){ $('loadingOverlay').classList.remove('show'); } }
+    });
+    $('loadingOverlay').classList.remove('show');
+    rz.open();
+  }
+
+  function showResult(opts){
+    var card = $('resultCard');
+    if (opts.ok){
+      var firstName = (state.name || 'You').split(/\s+/)[0];
+      card.innerHTML = '<div class="check">✓</div><h3>Welcome to your blueprint, '+escapeHTML(firstName)+'.</h3><p>Your 30-page Life Calling Report is ready.</p><a class="btn btn-primary download-btn" href="'+escapeHTML(opts.downloadUrl)+'" target="_blank" rel="noopener" download="AstroCalling-Life-Calling-Report.pdf">↓ Download my report</a><div class="order">Order '+escapeHTML((opts.orderId||'').slice(0,18))+'</div>';
+      setTimeout(function(){ var a=document.createElement('a'); a.href=opts.downloadUrl; a.target='_blank'; a.rel='noopener'; a.download='AstroCalling-Life-Calling-Report.pdf'; document.body.appendChild(a); a.click(); a.remove(); }, 700);
+    } else {
+      card.innerHTML = '<h3>Something didn\'t go through.</h3><p>'+escapeHTML(opts.error || 'Please try again, or email support@tryastrocalling.com.')+'</p><div class="err-actions"><button class="btn btn-ghost" onclick="document.getElementById(\'resultOverlay\').classList.remove(\'show\')">Close</button><a class="btn btn-primary" href="mailto:support@tryastrocalling.com">Email support</a></div>';
+    }
+    $('resultOverlay').classList.add('show');
+  }
+
+  function escapeHTML(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function generateUUID(){ return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c){ var r=Math.random()*16|0; return (c==='x'?r:(r&0x3|0x8)).toString(16); }); }
+})();
+</script>
+
+</body>
+</html>
